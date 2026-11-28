@@ -30,7 +30,7 @@ except: pass
 def getOptions(args):
 
     # Options
-    parser = ArgumentParser(prog = 'CouchPotato.py')
+    parser = ArgumentParser(prog = 'CouchTomato.py')
     parser.add_argument('--data_dir',
                         dest = 'data_dir', help = 'Absolute or ~/ path of the data dir')
     parser.add_argument('--config_file',

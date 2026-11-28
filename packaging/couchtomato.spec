@@ -7,8 +7,8 @@
 # zero plugins. Instead of fighting that, `couchpotato/` and `libs/` (the
 # vendored packages with no PyPI equivalent - axl, caper, codernitydb3, etc.)
 # are bundled as loose data trees alongside the frozen bootstrap, exactly
-# mirroring how they sit next to CouchPotato.py in a normal source checkout.
-# CouchPotato.py's own `sys.path.insert(0, .../libs)` then makes the dynamic
+# mirroring how they sit next to CouchTomato.py in a normal source checkout.
+# CouchTomato.py's own `sys.path.insert(0, .../libs)` then makes the dynamic
 # imports work at runtime the same way they do when run from source.
 import os
 
@@ -19,7 +19,7 @@ root = os.path.dirname(os.path.abspath(SPECPATH))
 
 # Everything couchpotato/ imports from pip (requirements.txt) is only ever
 # imported from *inside* the loose couchpotato/libs data trees below, never
-# from CouchPotato.py's own static import chain - so PyInstaller's analysis
+# from CouchTomato.py's own static import chain - so PyInstaller's analysis
 # never traces it and silently drops it. Same for a couple of stdlib modules
 # (xml.etree, distutils) that turned out to only be reachable dynamically.
 # Collected explicitly rather than discovered by trial and error alone: this
@@ -31,7 +31,7 @@ for pkg in ['git', 'bs4', 'bencode', 'chardet', 'httplib2', 'requests', 'tornado
     hidden.extend(collect_submodules(pkg))
 
 a = Analysis(
-    [os.path.join(root, 'CouchPotato.py')],
+    [os.path.join(root, 'CouchTomato.py')],
     pathex=[root, os.path.join(root, 'libs')],
     binaries=[],
     datas=[
@@ -39,7 +39,7 @@ a = Analysis(
         (os.path.join(root, 'libs'), 'libs'),
         # updater/main.py does `import version` (no dot) relying on Python's
         # implicit script-directory sys.path entry when run as
-        # `python3 CouchPotato.py` from the repo root - that entry doesn't
+        # `python3 CouchTomato.py` from the repo root - that entry doesn't
         # exist in a frozen build, so version.py has to be bundled explicitly.
         (os.path.join(root, 'version.py'), '.'),
     ],
@@ -59,7 +59,7 @@ exe = EXE(
     pyz,
     a.scripts,
     # The database places keys with hash(), so the seed must be the same 0 that
-    # CouchPotato.py re-execs with from source; a frozen build can't re-exec itself
+    # CouchTomato.py re-execs with from source; a frozen build can't re-exec itself
     [('hash_seed=0', None, 'OPTION')],
     exclude_binaries=True,
     name='CouchTomato',
