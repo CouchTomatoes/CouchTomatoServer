@@ -5,6 +5,7 @@ chardet
 GitPython
 gntp
 httplib2
+Logr
 lxml
 pyOpenSSL
 python-dateutil
