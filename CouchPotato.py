@@ -40,6 +40,29 @@ from couchpotato.core.helpers.variable import getDataDir, removePyc
 removePyc(base_path)
 
 
+def restartCommand(frozen, executable, script, argv):
+    # A frozen build (PyInstaller) is its own program: passing the script path as well
+    # made argparse reject it ("unrecognized arguments"), so the app never came back.
+    if frozen:
+        return [executable] + list(argv)
+    return [executable, script] + list(argv)
+
+
+def relaunch(args, os_name = os.name, execv = os.execv, popen = subprocess.Popen):
+    # POSIX: replace this process in place, keeping its PID. Spawning a child and exiting
+    # (the old way) ends the main process, so systemd killed the child with the service's
+    # cgroup and only came back through Restart= (and not at all with Restart=on-failure),
+    # and in Docker - where this is PID 1 - the container stopped unless it had a
+    # restart policy. Windows has no real exec, so it keeps spawning a new process.
+    if os_name == 'nt':
+        popen(args)
+        return
+    if getattr(sys, 'frozen', False):
+        # PyInstaller >= 6.9: start the bootloader as a new, independent instance
+        os.environ['PYINSTALLER_RESET_ENVIRONMENT'] = '1'
+    execv(args[0], args)
+
+
 class Loader(object):
 
     do_restart = False
@@ -121,8 +144,8 @@ class Loader(object):
             # Release log files and shutdown logger
             logging.shutdown()
 
-            args = [sys.executable] + [os.path.join(base_path, os.path.basename(__file__))] + sys.argv[1:]
-            subprocess.Popen(args)
+            relaunch(restartCommand(getattr(sys, 'frozen', False), sys.executable,
+                                    os.path.join(base_path, os.path.basename(__file__)), sys.argv[1:]))
         except:
             self.log.critical(traceback.format_exc())
 
