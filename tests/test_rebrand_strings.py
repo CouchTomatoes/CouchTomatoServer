@@ -68,3 +68,14 @@ class RebrandStringsTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class UserAgentTest(unittest.TestCase):
+    """Indexers, SABnzbd and OMDb see the app by its User-Agent (step 2 of #29)."""
+
+    def test_identifier_says_couchtomato(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'libs'))
+        from couchpotato.environment import Env
+        self.assertEqual('CouchTomato', Env._appname)
+        self.assertTrue(Env.getIdentifier().startswith('CouchTomato '), Env.getIdentifier())

@@ -10,7 +10,7 @@ from couchpotato.core.softchroot import SoftChroot
 
 class Env(object):
 
-    _appname = 'CouchPotato'
+    _appname = 'CouchTomato'
 
     ''' Environment variables '''
     _app = None
