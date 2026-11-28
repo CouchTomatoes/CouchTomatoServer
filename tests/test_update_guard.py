@@ -2,7 +2,7 @@
 Tests for update_guard.py, the rollback safety net of the git updater.
 
 Each test builds a throwaway git repo with two commits (the version before an update and
-the update itself) and drives the guard the way CouchPotato.py and the updater do.
+the update itself) and drives the guard the way CouchTomato.py and the updater do.
 Run from the repo root:  python3 -m unittest discover -s tests
 """
 import os
@@ -108,7 +108,7 @@ class UpdateGuardTest(unittest.TestCase):
         real_execv = update_guard.os.execv
         update_guard.os.execv = lambda *args: restarted.set()
         try:
-            update_guard.on_start(self.app, ['CouchPotato.py'])
+            update_guard.on_start(self.app, ['CouchTomato.py'])
             self.assertTrue(restarted.wait(10), 'the watchdog never re-executed')
         finally:
             update_guard.os.execv = real_execv
@@ -123,7 +123,7 @@ class UpdateGuardTest(unittest.TestCase):
         real_execv = update_guard.os.execv
         update_guard.os.execv = lambda *args: restarted.set()
         try:
-            update_guard.on_start(self.app, ['CouchPotato.py'])
+            update_guard.on_start(self.app, ['CouchTomato.py'])
             update_guard.confirm(self.app)
             self.assertFalse(restarted.wait(2), 'the watchdog re-executed after a confirmation')
         finally:

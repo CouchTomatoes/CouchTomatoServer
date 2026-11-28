@@ -131,7 +131,7 @@ sure that is installed too.
 * Install [Python 3.11+](https://www.python.org/downloads/) and [git](https://git-scm.com/)
 * Clone the repo: `git clone https://github.com/CouchTomatoes/CouchTomatoServer.git`
 * Install dependencies: `pip install -r requirements.txt`
-* Start it: `python3 CouchTomatoServer/CouchPotato.py`
+* Start it: `python3 CouchTomatoServer/CouchTomato.py` (the old `CouchPotato.py` still works)
 * Your browser should open up, but if it doesn't go to `http://localhost:5050/`
 
 Prefer a packaged build instead? See the [Installation wiki page](https://github.com/CouchTomatoes/CouchTomatoServer/wiki/Installation) for

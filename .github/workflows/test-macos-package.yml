@@ -136,7 +136,7 @@ jobs:
       # touches the merged tree before signing (e.g. dropping the
       # duplicate python3.11 dir in merge-universal.sh) could silently
       # break module imports without tripping codesign at all. --help
-      # exercises CouchPotato.py's full import chain (couchpotato/,
+      # exercises CouchTomato.py's full import chain (couchpotato/,
       # libs/, the frozen stdlib) without needing a data dir or network.
       - name: Smoke-test the signed app actually starts
         timeout-minutes: 2

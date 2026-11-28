@@ -11,7 +11,7 @@ if [ ! -f "$CONFIG/settings.conf" ]; then
     printf '[core]\nport = 5050\nlaunch_browser = False\n' > "$CONFIG/settings.conf"
 fi
 
-set -- python3 /app/CouchPotato.py --data_dir "$CONFIG" --config_file "$CONFIG/settings.conf" --console_log "$@"
+set -- python3 /app/CouchTomato.py --data_dir "$CONFIG" --config_file "$CONFIG/settings.conf" --console_log "$@"
 
 if [ "$(id -u)" = "0" ]; then
     chown "$PUID:$PGID" "$CONFIG"

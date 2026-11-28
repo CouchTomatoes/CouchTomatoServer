@@ -144,7 +144,7 @@ module.exports = function(grunt){
 
 		shell: {
 			runCouchPotato: {
-				command: '<%= config.python %> CouchPotato.py',
+				command: '<%= config.python %> CouchTomato.py',
 				options: {
 					stdout: true,
 					stderr: true
