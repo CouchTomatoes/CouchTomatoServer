@@ -125,6 +125,16 @@ class TheMovieDb(MovieProvider):
 
         return results
 
+    def tmdbRating(self, movie):
+        """ TMDB's own score [average, votes] for the Search results page, or None with no votes.
+        Kept apart from 'rating' (IMDb's, from OMDb): automation compares 'rating' with numbers. """
+        votes = tryInt(movie.get('vote_count'))
+        try:
+            average = round(float(movie.get('vote_average') or 0), 1)
+        except (TypeError, ValueError):
+            return None
+        return [average, votes] if votes > 0 and average > 0 else None
+
     def getInfo(self, identifier = None, extended = True, **kwargs):
 
         if not identifier:
@@ -211,6 +221,7 @@ class TheMovieDb(MovieProvider):
             'year': tryInt(year, None),
             'plot': movie_default.get('overview') or movie.get('overview'),
             'genres': genres,
+            'tmdb_rating': self.tmdbRating(movie),
             'collection': getattr(movie.get('belongs_to_collection'), 'name', None),
             'actor_roles': actors
         }

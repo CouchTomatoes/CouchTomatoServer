@@ -10,6 +10,28 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+### v4.0.79 (2026-11-28)
+
+* Fix: the whole web page could freeze for 30 s or more when two searches (or any two calls of the same kind)
+  ran at once, e.g. adding a movie while another search was still waiting on a slow site. Pages and other
+  actions now keep answering; the second call simply waits its turn in the background.
+* New: Logs has Lines and Problems views next to Classic. Lines: one readable line each, with All / Errors / Info /
+  Debug buttons, a log-file picker, Clear and Report a bug. Problems: the errors and warnings of the last 24 hours,
+  the same failure grouped into one card with how often it happened and "Show lines". Switch at the top right of Logs,
+  or Settings → Screens. "Report a bug" now opens CouchTomato's GitHub issues, not the dead CouchPotato ones.
+* Fixed: changing a view in Settings → Screens now applies to a page you open afterwards without reloading.
+* New: Settings has Tabs and Overview views next to Classic. Tabs: a compact menu on the left and each group under
+  a grey bar with its on/off switch. Overview: one card per section saying what is switched on; click a card to open
+  it. Switch at the top of Settings, or Settings → Screens.
+* New: a Search results page. "View all N results" under the Add a movie box opens every match as Posters (TMDB
+  score, In wanted / In library, + Add with quality and category), List (with the plot) or Classic. Filter by Not
+  added / In wanted / In library; sort by year, score or title. Switch at the top right, or Settings → Screens.
+* New: Add a movie has Dropdown and Full page views next to Classic (switch above the search results, or
+  Settings → Screens). Dropdown shows the best 4 matches and View all N results; Full page is a poster grid with
+  In wanted / In library tags and a one-click + Add (pick the quality with "change").
+* New: Home's Snatched & Available list has Cards and Table views next to Classic (switch beside its title, or
+  Settings → Screens). Each release shows its state (Downloading %, Stuck, Gone, Available, In library) with Try next
+  release, Download again, Ignore release and Details; Table adds quality, size, age, score and provider.
 * New: Activity page (menu → Activity): every snatched download with live progress and time left, and the ones that
   need you (Stuck, Failed, Gone, Can't import) with a Fix… button: Try another release or Keep waiting. Table or Cards
   view (switch top right, or Settings → Screens).
