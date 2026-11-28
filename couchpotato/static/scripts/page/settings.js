@@ -1,3 +1,61 @@
+// Settings views (board #108): Classic (the old look) / Tabs / Overview. Settings -> Screens -> Settings, or the switch
+// at the top. Both new views are CSS over the same DOM (every option, enabler and test button keeps working); Overview
+// adds one card per section at /settings/ and shows the section, Tabs-styled, once a card is opened.
+var SettingsViewsStyle = [
+	'.page.settings.sv{--line:#e2e2e2;--muted:#666;--soft:#eee;--accent:#ac0000}',
+	'.dark .page.settings.sv{--line:#404040;--muted:#aaa;--soft:#383838;--accent:#f85c22}',
+	'.page.settings .sv-seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;font-size:12.5px;margin-left:auto;margin-right:16px;flex:none}',
+	'.page.settings .sv-seg button{border:0;background:transparent;color:inherit;opacity:.75;font:inherit;padding:6px 11px;cursor:pointer;white-space:nowrap}',
+	'.page.settings .sv-seg button.on{background:var(--accent);color:#fff;opacity:1}',
+	'.page.settings .sv-ov,.page.settings .sv-back{display:none}',
+	// Tabs (and an opened Overview section)
+	'.page.settings.sv-styled ul.tabs{font-size:15px;margin:0;padding:8px 0;min-width:180px;border-right:1px solid var(--line);align-self:flex-start}',
+	'.page.settings.sv-styled ul.tabs li > a{display:block;padding:8px 20px;color:inherit;opacity:.85;border-left:3px solid transparent}',
+	'.page.settings.sv-styled ul.tabs li.active > a{color:var(--accent);opacity:1;font-weight:600;border-left-color:var(--accent)}',
+	'.page.settings.sv-styled ul.tabs ul.subtabs a{font-size:13px;padding:5px 20px 5px 34px}',
+	'.page.settings.sv-styled form.containers{padding:16px 24px 40px;margin:0;min-width:0}',
+	'.page.settings.sv-styled fieldset{padding:0;margin:0 0 12px;border-radius:6px}',
+	'.page.settings.sv-styled fieldset > h2{background:var(--soft);border-radius:6px;padding:13px 16px;font-size:15px;font-weight:600;align-items:center;gap:4px 10px;margin:0 0 4px}',
+	'.page.settings.sv-styled fieldset > h2 .hint{font-size:13px;font-weight:400;color:var(--muted)}',
+	'.page.settings.sv-styled .option_list{margin-top:0;background:transparent}',
+	'.page.settings.sv-styled .option_list fieldset:after{display:none}',
+	'.page.settings.sv-styled fieldset.enabler > .ctrlHolder:first-child{right:14px;top:12px;padding:0;border:0;margin:0}',
+	'.page.settings.sv-styled fieldset.enabler > :first-child ~ h2,.page.settings.sv-styled .option_list fieldset.disabled > h2{margin-right:0;padding:13px 80px 13px 16px}',
+	'.page.settings.sv-styled fieldset.enabler.disabled:hover{background:transparent}',
+	'.page.settings.sv-styled fieldset.enabler.disabled:hover > h2{outline:1px solid var(--line)}',
+	'.page.settings.sv-styled fieldset .ctrlHolder{padding:10px 16px;border-bottom:1px solid var(--line)}',
+	'.page.settings.sv-styled fieldset .ctrlHolder:nth-child(2){margin-top:0}',
+	'.page.settings.sv-styled fieldset .ctrlHolder > label{min-width:180px;font-weight:600;font-size:13.5px}',
+	'.page.settings.sv-styled fieldset .ctrlHolder .formHint{font-size:13px;color:var(--muted)}',
+	// Overview
+	'.page.settings.sv-v-overview.active .scroll_content{flex-direction:column}',
+	'.page.settings.sv-v-overview.active .scroll_content > *{flex:none}',
+	'.page.settings.sv-styled.sv-v-overview ul.tabs{display:none}',
+	'.page.settings.sv-v-overview .sv-back{display:block;align-self:flex-start;margin:16px 24px 0;font-size:13.5px;color:var(--accent)}',
+	'.page.settings.sv-v-overview.sv-index .sv-back,.page.settings.sv-v-overview.sv-index form.containers{display:none}',
+	'.page.settings.sv-v-overview.sv-index .sv-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:16px 24px 40px}',
+	'.page.settings .sv-card{display:block;background:var(--soft);border-radius:6px;padding:14px 16px;color:inherit;text-decoration:none;min-width:0}',
+	'.page.settings .sv-card:hover{outline:2px solid var(--accent)}',
+	'.page.settings .sv-card h3{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin:0 0 6px}',
+	'.page.settings .sv-card .sv-sum{font-size:13px;color:var(--muted);overflow-wrap:anywhere}',
+	'.page.settings .sv-card .sv-on{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:3px;background:var(--accent);color:#fff}',
+	// Phone: the menu becomes wrapped chips, the switch drops the advanced label
+	'@media (max-width:820px){',
+	'.page.settings.sv .navigation .advanced_toggle span{display:none}',
+	'.page.settings .sv-seg{margin-right:6px;font-size:12px}',
+	'.page.settings .sv-seg button{padding:5px 5px}',
+	'.page.settings.sv .navigation h2{padding-right:8px}',
+	'.page.settings.sv-styled ul.tabs{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:8px 8px 4px;min-width:0}',
+	'.page.settings.sv-styled ul.tabs li,.page.settings.sv-styled ul.tabs ul.subtabs{display:contents}',
+	'.page.settings.sv-styled ul.tabs li > a,.page.settings.sv-styled ul.tabs ul.subtabs a{padding:4px 10px;border:1px solid var(--line);border-radius:14px;font-size:13px}',
+	'.page.settings.sv-styled ul.tabs li.active > a{background:var(--accent);border-color:var(--accent);color:#fff}',
+	'.page.settings.sv-styled form.containers{padding:8px 8px 40px}',
+	'.page.settings.sv-styled fieldset .ctrlHolder{padding:8px 4px 8px 10px}',
+	'.page.settings.sv-v-overview.sv-index .sv-ov{padding:12px 8px 40px;grid-template-columns:1fr}',
+	'.page.settings.sv-v-overview .sv-back{margin:12px 8px 0}',
+	'}'
+].join('');
+
 Page.Settings = new Class({
 
 	Extends: PageBase,
@@ -16,11 +74,13 @@ Page.Settings = new Class({
 		var self = this;
 		self.action = action == 'index' ? self.default_action : action;
 		self.params = params;
+		self.at_index = !action || action == 'index';
 
 		if(!self.data)
 			self.getData(self.create.bind(self));
 		else {
 			self.openTab(action);
+			self.markView();
 		}
 
 		App.getBlock('navigation').activate(self.name);
@@ -220,8 +280,128 @@ Page.Settings = new Class({
 
 			self.fireEvent('create');
 			self.openTab();
+			self.createViews();
 		}, 0);
 
+	},
+
+	VIEWS: [['tabs', '\u2261 Tabs'], ['overview', '\u25A6 Overview'], ['classic', '\u27F2 Classic']],
+
+	savedView: function(){
+		var v = (App.getOption('screens') || {}).settings_view;
+		return ['classic', 'tabs', 'overview'].indexOf(v) > -1 ? v : 'classic';
+	},
+
+	// Only the real Settings page: the wizard extends this class and keeps its own look
+	createViews: function(){
+		var self = this;
+		if(self.name != 'settings' || self.seg) return;
+		if(!$('settingsviews_style'))
+			new Element('style#settingsviews_style', {'type': 'text/css', 'text': SettingsViewsStyle}).inject(document.head);
+
+		self.view = self.savedView();
+		self.el.addClass('sv');
+		self.seg = new Element('div.sv-seg').inject(self.navigation.getElement('h2'), 'after');
+		self.VIEWS.each(function(v){
+			new Element('button', {'type': 'button', 'text': v[1], 'data-view': v[0],
+				'events': {'click': function(){ self.pickView(v[0], true); }}}).inject(self.seg);
+		});
+
+		self.back = new Element('a.sv-back', {'href': App.createUrl(self.name), 'text': '\u2039 All settings'}).inject(self.content, 'top');
+		self.overview = new Element('div.sv-ov').inject(self.content);
+
+		// Settings -> Screens -> Settings changes it too
+		App.addEvent('setting.save.screens.settings_view', function(value){ self.pickView(value, false); });
+
+		self.markView();
+	},
+
+	pickView: function(view, save){
+		var self = this;
+		if(['classic', 'tabs', 'overview'].indexOf(view) < 0 || self.view == view) return;
+		self.view = view;
+		self.markView();
+
+		var screens = App.getOption('screens');
+		if(screens) screens.settings_view = view;
+		// Keep Settings -> Screens -> Settings showing the same choice
+		var select = self.el.getElement('.screens_settings_view select');
+		if(select && save) select.set('value', view);
+		if(save)
+			Api.request('settings.save', {'data': {'section': 'screens', 'name': 'settings_view', 'value': view}});
+	},
+
+	markView: function(){
+		var self = this;
+		if(!self.seg) return;
+		['classic', 'tabs', 'overview'].each(function(v){ self.el.removeClass('sv-v-' + v); });
+		self.el.addClass('sv-v-' + self.view);
+		self.el[self.view == 'classic' ? 'removeClass' : 'addClass']('sv-styled');
+		self.el[self.at_index ? 'addClass' : 'removeClass']('sv-index');
+		self.seg.getElements('button').each(function(b){
+			b[b.get('data-view') == self.view ? 'addClass' : 'removeClass']('on');
+		});
+		if(self.view == 'overview' && self.at_index) self.renderOverview();
+	},
+
+	// One card per section, from the live page: what is switched on, or the groups it holds
+	renderOverview: function(){
+		var self = this;
+		self.overview.empty();
+		self.tabs_container.getChildren('li').each(function(li){
+			var name = (li.className.match(/(?:^|\s)t_(\S+)/) || [])[1];
+			var tab = name && self.tabs[name];
+			if(!tab || !tab.content) return;
+
+			var contents = [tab.content];
+			Object.each(tab.subtabs || {}, function(sub){ if(sub.content) contents.push(sub.content); });
+
+			var on = [], groups = [], has_enablers = false, enablers = 0, show_adv = self.el.hasClass('show_advanced');
+			contents.each(function(c){
+				c.getElements('fieldset').each(function(f){
+					var label = f.getElement('.group_label');
+					label = label ? label.get('text').trim() : '';
+					if(!label) return;
+					if(f.hasClass('enabler')){
+						has_enablers = true;
+						enablers++;
+						if(!f.hasClass('disabled')) on.include(label);
+					}
+					else if(show_adv || !f.hasClass('advanced'))
+						groups.include(label);
+				});
+			});
+
+			var sum, badge = null, sum_el;
+			var list = function(items){ return items.slice(0, 4).join(', ') + (items.length > 4 ? ' +' + (items.length - 4) + ' more' : ''); };
+			if(name == 'about')
+				sum = '';
+			else if(has_enablers && enablers >= groups.length)
+				sum = on.length ? list(on) : 'Nothing switched on';
+			else if(has_enablers)
+				// Plain groups plus a switch or two (General: Basics, History, Updater): name them, tick what is on
+				sum = list(groups.concat(on.map(function(l){ return l + ' \u2713'; })));
+			else
+				sum = list(groups);
+			if(has_enablers && on.length) badge = on.length + ' on';
+
+			new Element('a.sv-card', {'href': App.createUrl(self.name + '/' + name)}).adopt(
+				new Element('h3').adopt(new Element('span', {'text': tab.label || name.capitalize()}), new Element('span', {'text': '\u203A'})),
+				sum_el = new Element('div.sv-sum', {'text': sum || '\u00A0'}),
+				badge ? new Element('span.sv-on', {'text': badge}) : null
+			).inject(self.overview);
+
+			// About fills its version a moment after the page loads
+			if(name == 'about'){
+				var v = tab.content.getElement('.version');
+				var fill = function(tries){
+					var text = v ? v.get('text') : '';
+					if(text && text.indexOf('...') < 0) sum_el.set('text', 'Version ' + text);
+					else if(tries) requestTimeout(function(){ fill(tries - 1); }, 1000);
+				};
+				fill(60);
+			}
+		});
 	},
 
 	createTab: function(tab_name, tab){
