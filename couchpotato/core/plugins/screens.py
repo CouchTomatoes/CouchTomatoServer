@@ -9,6 +9,7 @@ LIST_VIEWS = ('classic', 'posters', 'list')  # Wanted and Manage
 ACTIVITY_VIEWS = ('table', 'cards')  # a new page: no Classic
 SNATCHED_VIEWS = ('classic', 'cards', 'table')  # Home's Snatched & Available list
 ADD_VIEWS = ('classic', 'dropdown', 'fullpage')  # the search box that adds a movie
+SEARCH_VIEWS = ('posters', 'list', 'classic')  # the Search results page: a new page, Posters first
 
 config = [{
     'name': 'screens',
@@ -96,6 +97,22 @@ config = [{
         },
         {
             'tab': 'screens',
+            'name': 'search_results',
+            'label': 'Search results',
+            'description': 'The page "View all N results" opens. The switch at the top right of that page changes this too.',
+            'options': [
+                {
+                    'name': 'search_view',
+                    'label': 'Opens in',
+                    'default': 'posters',
+                    'type': 'dropdown',
+                    'values': [('Posters', 'posters'), ('List', 'list'), ('Classic', 'classic')],
+                    'description': 'Posters: a poster grid with rating, status and + Add. List: one row per movie with its plot, quality and category next to + Add. Classic: the old CouchPotato result list.',
+                },
+            ],
+        },
+        {
+            'tab': 'screens',
             'name': 'activity',
             'label': 'Activity',
             'description': 'What is downloading now. The switch at the top right of Activity changes this too.',
@@ -163,6 +180,7 @@ def frontendOptions(get_setting):
     activity = get_setting('activity_view', section = 'screens', default = 'table')
     snatched = get_setting('snatched_view', section = 'screens', default = 'classic')
     add = get_setting('add_view', section = 'screens', default = 'classic')
+    search = get_setting('search_view', section = 'screens', default = 'posters')
     return {
         'home_view': home if home in HOME_VIEWS else 'classic',
         'wanted_view': wanted if wanted in LIST_VIEWS else 'classic',
@@ -170,6 +188,7 @@ def frontendOptions(get_setting):
         'activity_view': activity if activity in ACTIVITY_VIEWS else 'table',
         'snatched_view': snatched if snatched in SNATCHED_VIEWS else 'classic',
         'add_view': add if add in ADD_VIEWS else 'classic',
+        'search_view': search if search in SEARCH_VIEWS else 'posters',
         'details_view': view if view in DETAILS_VIEWS else 'poster',
         'details_backdrop': backdrop if backdrop in DETAILS_BACKDROPS else 'full',
         'show_new_tags': asBool(show_new, True),

@@ -10,6 +10,9 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+* New: a Search results page. "View all N results" under the Add a movie box opens every match as Posters (TMDB
+  score, In wanted / In library, + Add with quality and category), List (with the plot) or Classic. Filter by Not
+  added / In wanted / In library; sort by year, score or title. Switch at the top right, or Settings → Screens.
 * New: Add a movie has Dropdown and Full page views next to Classic (switch above the search results, or
   Settings → Screens). Dropdown shows the best 4 matches and View all N results; Full page is a poster grid with
   In wanted / In library tags and a one-click + Add (pick the quality with "change").

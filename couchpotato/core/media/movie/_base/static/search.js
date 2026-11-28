@@ -23,6 +23,7 @@ var BlockSearchMovieItem = new Class({
 				in_library.include(release.quality);
 			});
 		}
+		self.in_library = in_library;
 
 		self.el = new Element('div.media_result', {
 			'id': info.imdb,
@@ -251,7 +252,7 @@ var BlockSearchMovieItem = new Class({
 			self.options_el.addClass('set');
 
 			if(categories.length === 0 && self.title_select.getElements('option').length == 1 && profiles.length == 1 &&
-				!(self.info.in_wanted && self.info.in_wanted.profile_id || in_library))
+				!(self.info.in_wanted && self.info.in_wanted.profile_id || self.in_library))
 				self.add();
 
 		}
