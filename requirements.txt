@@ -11,4 +11,5 @@ python-dateutil
 requests
 six
 tornado
+tus.py
 xmpppy

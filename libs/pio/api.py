@@ -197,7 +197,7 @@ class _File(_BaseResource):
 
     @classmethod
     def upload(cls, path, name=None, parent_id=0):
-        with open(path) as f:
+        with open(path, 'rb') as f:
             if name:
                 files = {'file': (name, f)}
             else:
@@ -214,7 +214,7 @@ class _File(_BaseResource):
         metadata = {'parent_id': str(parent_id)}
         if name:
             metadata['name'] = name
-        with open(path) as f:
+        with open(path, 'rb') as f:
             tus.upload(f, TUS_UPLOAD_URL, file_name=name, headers=headers, metadata=metadata)
 
     def dir(self):
