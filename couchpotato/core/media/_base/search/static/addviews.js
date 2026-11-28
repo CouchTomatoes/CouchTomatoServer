@@ -102,7 +102,7 @@ var AddViews = {
 		block.av_more = new Element('div.av-more', {
 			'events': {
 				'mousedown': function(e){ (e).stop(); },
-				'click': function(e){ (e).stop(); AddViews.openPage(block, true); }
+				'click': function(e){ (e).stop(); AddViews.viewAll(block); }
 			}
 		}).inject(block.result_container);
 		AddViews.apply(block);
@@ -144,6 +144,18 @@ var AddViews = {
 		AddViews.markSegments();  // a block made before it was in the document missed the first marking
 		if(AddViews.view() == 'fullpage' || AddViews.page_block == block)
 			AddViews.openPage(block, false);
+	},
+
+	// "View all N results" -> the Search results page (board #107), same words, the answer comes from its own cache
+	viewAll: function(block){
+		var q = block.q();
+		block.hideResults(true);
+		block.input.blur();
+		if(AddViews.page_block) AddViews.closePage();
+		var url = App.createUrl('search' + (q ? '/q/' + encodeURIComponent(q) : ''));
+		var page = App.getPage('Search');
+		if(page && block.cache[q]){ page.build(); page.cache[q] = block.cache[q]; }
+		if(History.getPath() != url) History.push(url);
 	},
 
 	profile: function(){
