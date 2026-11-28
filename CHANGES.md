@@ -9,6 +9,7 @@ Releases up to v4.0.69 have their notes on the
 [GitHub Releases page](https://github.com/CouchTomatoes/CouchTomatoServer/releases).
 
 ### Unreleased
+- Point CouchTomato at an old CouchPotato data folder and it now opens it: on the first start the CouchPotato (Python 2) database is copied into a CouchTomato one, with every movie, profile, quality and category; the original stays beside it as `database_py2_<time>` (#91).
 
 ### v4.0.81 (2026-11-28)
 - Fixed: put.io uploads open the torrent/NZB file in binary mode (Python 3 sent it as text).

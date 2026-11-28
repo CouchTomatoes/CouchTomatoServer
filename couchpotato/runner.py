@@ -110,6 +110,10 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
         db.open()
         db.destroy()
 
+    # A CouchPotato (Python 2) data dir: copy its database into a Python 3 one first (the original is kept)
+    from couchpotato.core.migration import py2db
+    py2_upgrade = py2db.upgrade(db_path, SuperThreadSafeDatabase) if os.path.isdir(db_path) else None
+
     # Check if database exists
     db = SuperThreadSafeDatabase(db_path)
     db_exists = db.exists()
@@ -223,6 +227,8 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
     from couchpotato.core.logger import CPLog
     log = CPLog(__name__)
     log.debug('Started with options %s', options)
+    if py2_upgrade is not None:
+        log.info('Copied %s documents from a CouchPotato (Python 2) database; the original is kept in %s', py2_upgrade)
 
     # Check soft-chroot dir exists:
     try:
