@@ -18,7 +18,6 @@ class CouchPotatoApi(MovieProvider):
     paths = {
         'search': '/search/%s/',
         'info': '/info/%s/',
-        'messages': '/messages/?%s',
     }
 
     @property
@@ -39,18 +38,10 @@ class CouchPotatoApi(MovieProvider):
 
         addEvent('cp.api_call', self.call)
 
-        addEvent('cp.messages', self.getMessages)
+        # cp.messages (announcements) is answered by plugins/announcements.py from GitHub Releases now
 
     def call(self, url, **kwargs):
         return self.getJsonData(url, headers = self.getRequestHeaders(), **kwargs)
-
-    def getMessages(self, last_check = 0):
-
-        data = self.getJsonData(self.urls['messages'] % tryUrlencode({
-            'last_check': last_check,
-        }), headers = self.getRequestHeaders(), cache_timeout = 10)
-
-        return data
 
     def search(self, q, limit = 5):
         return self.getJsonData(self.urls['search'] % tryUrlencode(q) + ('?limit=%s' % limit), headers = self.getRequestHeaders())
