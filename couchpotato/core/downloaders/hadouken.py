@@ -226,7 +226,7 @@ class JsonRpcClient(object):
 
         self.opener = urllib.request.build_opener()
         self.opener.addheaders = [
-            ('User-Agent', 'couchpotato-hadouken-client/1.0'),
+            ('User-Agent', 'couchtomato-hadouken-client/1.0'),
             ('Accept', 'application/json'),
             ('Content-Type', 'application/json')
         ]

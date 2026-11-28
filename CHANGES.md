@@ -10,6 +10,7 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+- Changed: requests to Newznab/Torznab indexers, SABnzbd, OMDb and Hadouken now identify as `CouchTomato 4.0.x` (User-Agent) instead of `CouchPotato 4.0.x`.
 - Changed: the app now calls itself CouchTomato everywhere you read it — the gear menu (About, Restart, Shutdown), the setup wizard, the About page, the update screen, the bookmarklet, and the sender name and icon of notifications (Discord, Slack, Plex, Emby, Boxcar, Toasty, Growl, NZBGet log lines).
 - Fixed: Restart (gear menu) now restarts the app in place. In Docker it used to stop the container unless it had a restart policy, under systemd it came back only through the service's own restart rule, and the macOS/Windows/Linux app builds didn't come back at all.
 - New: an Unraid template (`packaging/unraid/couchtomato.xml`) with Unraid's usual folders and user (99:100).
