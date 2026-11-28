@@ -10,6 +10,7 @@ ACTIVITY_VIEWS = ('table', 'cards')  # a new page: no Classic
 SNATCHED_VIEWS = ('classic', 'cards', 'table')  # Home's Snatched & Available list
 ADD_VIEWS = ('classic', 'dropdown', 'fullpage')  # the search box that adds a movie
 SEARCH_VIEWS = ('posters', 'list', 'classic')  # the Search results page: a new page, Posters first
+SETTINGS_VIEWS = ('classic', 'tabs', 'overview')  # this Settings page
 
 config = [{
     'name': 'screens',
@@ -153,6 +154,22 @@ config = [{
         },
         {
             'tab': 'screens',
+            'name': 'settings_page',
+            'label': 'Settings',
+            'description': 'This page. The switch at the top of Settings changes this too.',
+            'options': [
+                {
+                    'name': 'settings_view',
+                    'label': 'Opens in',
+                    'default': 'classic',
+                    'type': 'dropdown',
+                    'values': [('Classic', 'classic'), ('Tabs', 'tabs'), ('Overview', 'overview')],
+                    'description': 'Classic: the old CouchPotato look. Tabs: a compact menu on the left, each group under a grey bar with its switch. Overview: one card per section saying what is switched on; click a card to open it.',
+                },
+            ],
+        },
+        {
+            'tab': 'screens',
             'name': 'labels',
             'label': 'Labels',
             'options': [
@@ -181,6 +198,7 @@ def frontendOptions(get_setting):
     snatched = get_setting('snatched_view', section = 'screens', default = 'classic')
     add = get_setting('add_view', section = 'screens', default = 'classic')
     search = get_setting('search_view', section = 'screens', default = 'posters')
+    settings_view = get_setting('settings_view', section = 'screens', default = 'classic')
     return {
         'home_view': home if home in HOME_VIEWS else 'classic',
         'wanted_view': wanted if wanted in LIST_VIEWS else 'classic',
@@ -189,6 +207,7 @@ def frontendOptions(get_setting):
         'snatched_view': snatched if snatched in SNATCHED_VIEWS else 'classic',
         'add_view': add if add in ADD_VIEWS else 'classic',
         'search_view': search if search in SEARCH_VIEWS else 'posters',
+        'settings_view': settings_view if settings_view in SETTINGS_VIEWS else 'classic',
         'details_view': view if view in DETAILS_VIEWS else 'poster',
         'details_backdrop': backdrop if backdrop in DETAILS_BACKDROPS else 'full',
         'show_new_tags': asBool(show_new, True),

@@ -31,7 +31,7 @@ class FrontendOptionsTest(unittest.TestCase):
 
     def test_defaults_when_nothing_saved(self):
         self.assertEqual(screens.frontendOptions(getter({})),
-                         {'home_view': 'classic', 'wanted_view': 'classic', 'manage_view': 'classic', 'activity_view': 'table', 'snatched_view': 'classic', 'add_view': 'classic', 'search_view': 'posters', 'details_view': 'poster', 'details_backdrop': 'full', 'show_new_tags': True})
+                         {'home_view': 'classic', 'wanted_view': 'classic', 'manage_view': 'classic', 'activity_view': 'table', 'snatched_view': 'classic', 'add_view': 'classic', 'search_view': 'posters', 'settings_view': 'classic', 'details_view': 'poster', 'details_backdrop': 'full', 'show_new_tags': True})
 
     def test_saved_values_are_passed_through(self):
         for view in screens.DETAILS_VIEWS:
@@ -40,8 +40,8 @@ class FrontendOptionsTest(unittest.TestCase):
                 self.assertEqual((got['details_view'], got['details_backdrop']), (view, backdrop))
 
     def test_unknown_values_fall_back(self):
-        got = screens.frontendOptions(getter({'home_view': 'Sections', 'wanted_view': 'grid', 'manage_view': 'Posters', 'activity_view': 'Cards', 'snatched_view': 'Table', 'add_view': 'Full page', 'search_view': 'Grid', 'details_view': 'Hero ', 'details_backdrop': 'huge', 'show_new_tags': 'maybe'}))
-        self.assertEqual(got, {'home_view': 'classic', 'wanted_view': 'classic', 'manage_view': 'classic', 'activity_view': 'table', 'snatched_view': 'classic', 'add_view': 'classic', 'search_view': 'posters', 'details_view': 'poster', 'details_backdrop': 'full', 'show_new_tags': True})
+        got = screens.frontendOptions(getter({'home_view': 'Sections', 'wanted_view': 'grid', 'manage_view': 'Posters', 'activity_view': 'Cards', 'snatched_view': 'Table', 'add_view': 'Full page', 'search_view': 'Grid', 'settings_view': 'Tabs', 'details_view': 'Hero ', 'details_backdrop': 'huge', 'show_new_tags': 'maybe'}))
+        self.assertEqual(got, {'home_view': 'classic', 'wanted_view': 'classic', 'manage_view': 'classic', 'activity_view': 'table', 'snatched_view': 'classic', 'add_view': 'classic', 'search_view': 'posters', 'settings_view': 'classic', 'details_view': 'poster', 'details_backdrop': 'full', 'show_new_tags': True})
 
     def test_home_view_passed_through(self):
         for view in screens.HOME_VIEWS:
@@ -68,6 +68,10 @@ class FrontendOptionsTest(unittest.TestCase):
         for view in screens.SEARCH_VIEWS:
             self.assertEqual(screens.frontendOptions(getter({'search_view': view}))['search_view'], view)
 
+    def test_settings_view_passed_through(self):
+        for view in screens.SETTINGS_VIEWS:
+            self.assertEqual(screens.frontendOptions(getter({'settings_view': view}))['settings_view'], view)
+
     def test_show_new_tags_reads_bools_and_settings_text(self):
         for saved, want in ((True, True), (False, False), ('1', True), ('0', False), ('False', False), ('True', True)):
             got = screens.frontendOptions(getter({'show_new_tags': saved}))
@@ -78,7 +82,7 @@ class FrontendOptionsTest(unittest.TestCase):
         screens.frontendOptions(get)
         self.assertEqual(sorted(get.calls), [('screens', 'activity_view'), ('screens', 'add_view'), ('screens', 'details_backdrop'), ('screens', 'details_view'),
                                              ('screens', 'home_view'), ('screens', 'manage_view'), ('screens', 'search_view'),
-                                             ('screens', 'show_new_tags'), ('screens', 'snatched_view'), ('screens', 'wanted_view')])
+                                             ('screens', 'settings_view'), ('screens', 'show_new_tags'), ('screens', 'snatched_view'), ('screens', 'wanted_view')])
 
     def test_settings_dropdowns_match_what_the_page_accepts(self):
         options = {o['name']: o for g in screens.config[0]['groups'] for o in g['options']}
@@ -97,6 +101,8 @@ class FrontendOptionsTest(unittest.TestCase):
         self.assertEqual(options['add_view']['default'], 'classic')  # an existing screen: Classic (locked 11-20)
         self.assertEqual(tuple(v for _, v in options['search_view']['values']), screens.SEARCH_VIEWS)
         self.assertEqual(options['search_view']['default'], 'posters')  # a new page: opens in the new view (locked 11-20)
+        self.assertEqual(tuple(v for _, v in options['settings_view']['values']), screens.SETTINGS_VIEWS)
+        self.assertEqual(options['settings_view']['default'], 'classic')  # an existing screen: Classic (locked 11-20)
         self.assertEqual(options['details_view']['default'], 'poster')
         self.assertEqual(options['details_backdrop']['default'], 'full')
         self.assertEqual((options['show_new_tags']['type'], options['show_new_tags']['default']), ('bool', True))
