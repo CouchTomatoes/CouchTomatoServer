@@ -63,6 +63,13 @@ Twitter, and more)
 **Trakt:** imports your Trakt watchlist and can add finished downloads to your Trakt collection.
 CouchTomato uses Trakt but is not endorsed or certified by Trakt. See [PRIVACY.md](PRIVACY.md).
 
+**Overseerr / Jellyseerr / Seerr:** CouchTomato answers the Radarr API they use, so requests made there
+land in Wanted here. In the request app: Settings → Services → Add Radarr Server; hostname and port =
+CouchTomato's, API key = CouchTomato's (Settings → General → Advanced), URL base = CouchTomato's URL base
+(empty unless you set one). Press Test, pick a quality profile and the root folder, save. "Enable Scan" lets
+the request app show Wanted movies as processing and downloaded ones as available. Removing a movie there
+removes it from Wanted only; a downloaded movie and its files are never deleted from the request app.
+
 ## Screenies
 
 The new interface, page by page ([all screens on the wiki](https://github.com/CouchTomatoes/CouchTomatoServer/wiki/Screens)). It is being built one
