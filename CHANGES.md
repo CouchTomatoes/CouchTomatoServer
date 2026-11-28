@@ -10,6 +10,8 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+- New: Overseerr, Jellyseerr and Seerr can use CouchTomato as their Radarr server. A movie requested there lands in Wanted, and their scan shows what is wanted and what is downloaded. See README → Providers & Downloaders.
+
 ### v4.0.80 (2026-11-28)
 
 - Fix: Trakt could sign you out when its 6-hourly renewal and the watchlist check renewed the sign-in at the same moment. Renewals now run one at a time, and a refused renewal logs Trakt's reason.
