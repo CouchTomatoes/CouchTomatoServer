@@ -3,7 +3,6 @@ import collections.abc
 import ctypes
 import hashlib
 import os
-import platform
 import random
 import re
 import string
@@ -54,7 +53,7 @@ def getDownloadDir():
     user_dir = getUserDir()
 
     # OSX
-    if 'darwin' in platform.platform().lower():
+    if sys.platform == 'darwin':
         return os.path.join(user_dir, 'Downloads')
 
     if os.name == 'nt':
@@ -63,24 +62,49 @@ def getDownloadDir():
     return user_dir
 
 
-def getDataDir():
+def _dataDirFor(name):
+    """ The platform's default data folder for an app called `name`. """
 
     # Windows
     if os.name == 'nt':
-        return os.path.join(os.environ['APPDATA'], 'CouchPotato')
+        return os.path.join(os.environ['APPDATA'], name)
 
     user_dir = getUserDir()
 
-    # OSX
-    if 'darwin' in platform.platform().lower():
-        return os.path.join(user_dir, 'Library', 'Application Support', 'CouchPotato')
+    # macOS (Python 3.8+ reports platform.platform() as 'macOS-…', so use sys.platform)
+    if sys.platform == 'darwin':
+        return os.path.join(user_dir, 'Library', 'Application Support', name)
 
     # FreeBSD
     if 'freebsd' in sys.platform:
-        return os.path.join('/usr/local/', 'couchpotato', 'data')
+        return os.path.join('/usr/local/', name.lower(), 'data')
 
     # Linux
-    return os.path.join(user_dir, '.couchpotato')
+    return os.path.join(user_dir, '.' + name.lower())
+
+
+def getDataDir():
+    """ Default data folder (when --data_dir is not given).
+
+    New installs get the CouchTomato folder. An install that already has data
+    in the old CouchPotato folder keeps using it, untouched, so nobody's
+    database, settings or history goes missing after the rename.
+    """
+    new_dir = _dataDirFor('CouchTomato')
+    if os.path.isdir(new_dir):
+        return new_dir
+
+    old_dirs = [_dataDirFor('CouchPotato')]
+    if sys.platform == 'darwin':
+        # Before this fix the macOS check never matched on Python 3, so Mac installs
+        # of CouchTomato so far wrote their data to the Linux-style folder.
+        old_dirs.append(os.path.join(getUserDir(), '.couchpotato'))
+
+    for old_dir in old_dirs:
+        if os.path.isdir(old_dir):
+            return old_dir
+
+    return new_dir
 
 
 def isDict(obj):
@@ -427,3 +451,28 @@ def compareVersions(version1, version2):
         return [int(x) for x in re.sub(r'(\.0+)*$','', v).split(".")]
     a, b = normalize(version1), normalize(version2)
     return (a > b) - (a < b)  # cmp() is gone in Python 3
+
+
+def renameOldLogs(log_dir):
+    """ Return the log file path (CouchTomato.log) in `log_dir`.
+
+    Logs written before the rename (CouchPotato.log, .1 … .N) are renamed once,
+    so the Logs page still shows the history. Never overwrites a newer file.
+    """
+    new_path = os.path.join(log_dir, 'CouchTomato.log')
+    old_path = os.path.join(log_dir, 'CouchPotato.log')
+
+    if os.path.exists(new_path) or not os.path.exists(old_path):
+        return new_path
+
+    try:
+        for name in os.listdir(log_dir):
+            if name == 'CouchPotato.log' or name.startswith('CouchPotato.log.'):
+                target = os.path.join(log_dir, 'CouchTomato' + name[len('CouchPotato'):])
+                if not os.path.exists(target):
+                    os.rename(os.path.join(log_dir, name), target)
+    except OSError:
+        # A read-only or odd log folder: just start the new log, keep the old files.
+        pass
+
+    return new_path

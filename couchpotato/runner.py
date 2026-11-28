@@ -18,7 +18,7 @@ from couchpotato import KeyHandler, LoginHandler, LogoutHandler
 from couchpotato.api import NonBlockHandler, ApiHandler
 from couchpotato.core.event import fireEventAsync, fireEvent
 from couchpotato.core.helpers.encoding import sp
-from couchpotato.core.helpers.variable import getDataDir, tryInt, getFreeSpace
+from couchpotato.core.helpers.variable import getDataDir, tryInt, getFreeSpace, renameOldLogs
 import requests
 from requests.packages.urllib3 import disable_warnings
 from tornado.httpserver import HTTPServer
@@ -54,7 +54,7 @@ def getOptions(args):
         options.config_file = os.path.join(data_dir, 'settings.conf')
 
     if not options.pid_file:
-        options.pid_file = os.path.join(data_dir, 'couchpotato.pid')
+        options.pid_file = os.path.join(data_dir, 'couchtomato.pid')
 
     options.config_file = os.path.expanduser(options.config_file)
     options.pid_file = os.path.expanduser(options.pid_file)
@@ -171,7 +171,7 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
     # Register environment settings
     Env.set('app_dir', sp(base_path))
     Env.set('data_dir', sp(data_dir))
-    Env.set('log_path', sp(os.path.join(log_dir, 'CouchPotato.log')))
+    Env.set('log_path', sp(renameOldLogs(log_dir)))
     Env.set('db', db)
     Env.set('http_opener', session)
     Env.set('cache_dir', cache_dir)

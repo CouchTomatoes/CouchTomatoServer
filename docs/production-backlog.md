@@ -48,7 +48,7 @@ Nothing here is fixed yet. The checklist is in [`TODO.md`](../TODO.md) §6; tick
   `+CouchPotato` bookmarklet (428); also `page/about.js`, `wizard.js`, `log.js`, `userscript.js`.
 - Images `static/images/couch.png`, `notify.couch.*.png`. The bundled `combined.*.min.js/css` need rebuilding too —
   there is no working grunt build yet (see `TODO.md`), so edits must hit source AND bundle.
-- Default data dir is still `~/.couchpotato`; log file `CouchPotato.log`; entry script `CouchPotato.py`.
+- Data dir / log renamed to CouchTomato with fallback to an existing CouchPotato folder (#29 step 3). Entry script is still `CouchPotato.py`.
 
 ## 3. Search misses real titles
 
