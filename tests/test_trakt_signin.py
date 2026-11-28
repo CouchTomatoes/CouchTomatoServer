@@ -136,6 +136,45 @@ class TraktSignInTest(unittest.TestCase):
         self.assertFalse(plugin.refreshToken())
         self.assertEqual(plugin.store['automation_oauth_token'], 't')
 
+    def test_two_renewals_at_once_send_the_refresh_token_once(self):
+        # Pi4 2026-11-27: the renewal job and the watchlist automation renewed in the same second with the same
+        # refresh token; Trakt refused the replay (400) and the sign-in was lost. Only one may reach Trakt.
+        import threading
+        sent = []
+
+        def slow_post(url, **kwargs):
+            sent.append(kwargs['data'])
+            time.sleep(0.2)  # both threads are inside refreshToken while Trakt answers the first
+            if len(sent) == 1:
+                return Reply(200, {'access_token': 'new', 'refresh_token': 'new-ref',
+                                   'created_at': int(time.time()), 'expires_in': 7 * 86400})
+            return Reply(400, {'error': 'invalid_grant'})
+
+        plugin = self.use(trakt({}, {'automation_oauth_token': 't', 'automation_oauth_refresh': 'r',
+                                     'automation_oauth_expires': int(time.time()) + 3600}))
+        plugin.opener.post.side_effect = slow_post
+        results = []
+        threads = [threading.Thread(target = lambda: results.append(plugin.refreshToken())) for _ in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(results, [True, True])
+        self.assertEqual(plugin.store['automation_oauth_token'], 'new')
+        self.assertEqual(plugin.store['automation_oauth_refresh'], 'new-ref')
+
+    def test_refused_renewal_logs_trakts_reason(self):
+        from couchpotato.core.media.movie.providers.automation.trakt import main
+        plugin = self.use(trakt({'oauth/token': Reply(400, {'error': 'invalid_grant',
+                                                            'error_description': 'The refresh token is invalid'})},
+                                {'automation_oauth_token': 't', 'automation_oauth_refresh': 'r',
+                                 'automation_oauth_expires': int(time.time()) - 10}))
+        with mock.patch.object(main.log, 'error', autospec = True) as error:
+            self.assertFalse(plugin.refreshToken())
+        self.assertEqual(error.call_args.args[1], (400, 'The refresh token is invalid'))
+
 
 if __name__ == '__main__':
     unittest.main()
