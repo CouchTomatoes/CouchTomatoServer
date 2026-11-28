@@ -223,7 +223,7 @@ config = [{
                 {
                     'name': 'group',
                     'label': 'Group',
-                    'description': 'The group CP places the nzb in. Make sure to create it in NZBVortex.',
+                    'description': 'The group CouchTomato places the nzb in. Make sure to create it in NZBVortex.',
                 },
                 {
                     'name': 'manual',

@@ -854,7 +854,7 @@ MA.Delete = new Class({
 		var self = this;
 		return new Element('a.delete', {
 			'text': 'Delete',
-			'title': 'Remove the movie from this CP list',
+			'title': 'Remove the movie from this CouchTomato list',
 			'events': {
 				'click': self.showConfirm.bind(self)
 			}

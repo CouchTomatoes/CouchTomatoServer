@@ -241,7 +241,7 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
     try:
         total_space, available_space = getFreeSpace(data_dir)
         if available_space < 100:
-            log.error('Shutting down as CP needs some space to work. You\'ll get corrupted data otherwise. Only %sMB left', available_space)
+            log.error('Shutting down as CouchTomato needs some space to work. You\'ll get corrupted data otherwise. Only %sMB left', available_space)
             return
     except:
         log.error('Failed getting diskspace: %s', traceback.format_exc())
@@ -381,7 +381,7 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
             try:
                 nr, msg = e
                 if nr == 48:
-                    log.info('Port (%s) needed for CouchPotato is already in use, try %s more time after few seconds', (config.get('port'), restart_tries))
+                    log.info('Port (%s) needed for CouchTomato is already in use, try %s more time after few seconds', (config.get('port'), restart_tries))
                     time.sleep(1)
                     restart_tries -= 1
 

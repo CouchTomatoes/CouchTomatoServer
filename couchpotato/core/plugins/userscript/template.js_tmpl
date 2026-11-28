@@ -4,8 +4,8 @@
 // If you are using Chrome, download this file and drag it to the extensions tab
 // Other browsers, use the bookmarklet
 //
-// @name        CouchPotato UserScript
-// @description Add movies like a real CouchPotato
+// @name        CouchTomato UserScript
+// @description Add movies like a real CouchTomato
 // @grant       none
 // @version     {{version}}
 

@@ -474,7 +474,7 @@ config = [{
                     'advanced': True,
                     'default': random.randint(0, 59),
                     'type': 'string',
-                    'description': "Just keep it random, so the providers don't get DDOSed by every CP user on a 'full' hour."
+                    'description': "Just keep it random, so the providers don't get DDOSed by every CouchTomato user on a 'full' hour."
                 },
             ],
         },
