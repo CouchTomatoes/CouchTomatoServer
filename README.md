@@ -175,6 +175,7 @@ docker run -d --name couchtomato -p 5050:5050 \
 * Files are created as `PUID:PGID`, so they belong to your user on the host.
 * **Updating:** `docker compose pull && docker compose up -d`. Inside Docker the app tells you when a new
   version is out but never replaces itself; pin a version with a tag like `:4.0.72` instead of `:latest`.
+* **Unraid:** use the template in [`packaging/unraid`](packaging/unraid/README.md).
 * Moving from CouchPotato? Point `/config` at a copy of your old data folder. See
   [Migrating from CouchPotato](https://github.com/CouchTomatoes/CouchTomatoServer/wiki/Migration).
 

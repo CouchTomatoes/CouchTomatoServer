@@ -10,6 +10,7 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+- New: an Unraid template (`packaging/unraid/couchtomato.xml`) with Unraid's usual folders and user (99:100).
 - New: Overseerr, Jellyseerr and Seerr can use CouchTomato as their Radarr server. A movie requested there lands in Wanted, and their scan shows what is wanted and what is downloaded. See README → Providers & Downloaders.
 
 ### v4.0.80 (2026-11-28)

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>CouchTomato</Name>
+  <Repository>ghcr.io/couchtomatoes/couchtomato:latest</Repository>
+  <Registry>https://github.com/CouchTomatoes/CouchTomatoServer/pkgs/container/couchtomato</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Shell>sh</Shell>
+  <Support>https://github.com/CouchTomatoes/CouchTomatoServer/discussions</Support>
+  <Project>https://github.com/CouchTomatoes/CouchTomatoServer</Project>
+  <ReadMe>https://github.com/CouchTomatoes/CouchTomatoServer#docker</ReadMe>
+  <Overview>CouchTomato is the maintained Python 3 successor to CouchPotato. Add the movies you want and it searches your torrent and Usenet indexers, sends the best release to your download client (Transmission, qBittorrent, Deluge, rTorrent, SABnzbd, NZBGet) and renames the finished file into your library. It also works with Prowlarr/Jackett (Torznab), Plex, Trakt, Overseerr and Jellyseerr (Radarr-compatible API).[br][br]In the setup wizard use the container paths: /downloads for finished downloads and /movies for your library. Your download client must map the same host folder to /downloads. To move from CouchPotato, copy your old data folder into the /config folder before the first start.</Overview>
+  <Category>Downloaders: MediaApp:Video</Category>
+  <WebUI>http://[IP]:[PORT:5050]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/CouchTomatoes/CouchTomatoServer/main/packaging/unraid/couchtomato.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/CouchTomatoes/CouchTomatoServer/main/docs/branding/logo.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="Web UI port" Target="5050" Default="5050" Mode="tcp" Description="Port of the web interface." Type="Port" Display="always" Required="true" Mask="false">5050</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/couchtomato" Mode="rw" Description="Settings, database and logs." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/couchtomato</Config>
+  <Config Name="Downloads" Target="/downloads" Default="/mnt/user/downloads" Mode="rw" Description="Finished downloads. Map the same host folder into your download client." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/downloads</Config>
+  <Config Name="Movies" Target="/movies" Default="/mnt/user/media/movies" Mode="rw" Description="Your movie library. Renamed movies are moved here." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media/movies</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Description="User id the app runs as (99 = nobody on Unraid)." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Description="Group id the app runs as (100 = users on Unraid)." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="TZ" Target="TZ" Default="Etc/UTC" Description="Time zone for schedules and logs, for example Europe/London." Type="Variable" Display="advanced" Required="false" Mask="false">Etc/UTC</Config>
+</Container>
