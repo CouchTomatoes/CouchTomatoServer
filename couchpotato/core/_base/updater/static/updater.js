@@ -90,7 +90,7 @@ var UpdaterBase = new Class({
 	doUpdate: function(){
 		var self = this;
 
-		App.blockPage('Please wait while CouchPotato is being updated with more awesome stuff.', 'Updating');
+		App.blockPage('Please wait while CouchTomato is being updated with more awesome stuff.', 'Updating');
 		Api.request('updater.update', {
 			'onComplete': function(json){
 				if(json.success)

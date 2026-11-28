@@ -6,7 +6,7 @@ from couchpotato.environment import Env
 
 class EnvironmentBaseTest(TestCase):
     def test_appname(self):
-        self.assertEqual('CouchPotato', Env.get('appname'))
+        self.assertEqual('CouchTomato', Env.get('appname'))
 
     def test_set_get_appname(self):
         x = 'NEWVALUE'

@@ -178,7 +178,7 @@ class Hadouken(DownloaderBase):
         in release_download.
 
         Keyword arguments:
-        release_download -- The CouchPotato release_download to pause/resume.
+        release_download -- The CouchTomato release_download to pause/resume.
         pause -- Boolean indicating whether to pause or resume.
         """
 
@@ -191,7 +191,7 @@ class Hadouken(DownloaderBase):
         """ Removes a failed torrent and also remove the data associated with it.
 
         Keyword arguments:
-        release_download -- The CouchPotato release_download to remove.
+        release_download -- The CouchTomato release_download to remove.
         """
 
         log.info('%s failed downloading, deleting...', release_download['name'])
@@ -206,7 +206,7 @@ class Hadouken(DownloaderBase):
         associated with it.
 
         Keyword arguments:
-        release_download -- The CouchPotato release_download to remove.
+        release_download -- The CouchTomato release_download to remove.
         delete_files: Boolean indicating whether to remove the associated data.
         """
 
@@ -226,7 +226,7 @@ class JsonRpcClient(object):
 
         self.opener = urllib.request.build_opener()
         self.opener.addheaders = [
-            ('User-Agent', 'couchpotato-hadouken-client/1.0'),
+            ('User-Agent', 'couchtomato-hadouken-client/1.0'),
             ('Accept', 'application/json'),
             ('Content-Type', 'application/json')
         ]

@@ -10,6 +10,17 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+### v4.0.81 (2026-11-28)
+- Fixed: put.io uploads open the torrent/NZB file in binary mode (Python 3 sent it as text).
+- Changed: the setup wizard, the download-app and renamer settings and log messages say CouchTomato instead of "CP"; the userscript installs as "CouchTomato UserScript".
+- Changed: start CouchTomato with `CouchTomato.py`; the old `CouchPotato.py` still works, so existing services, init scripts and Docker commands keep starting.
+- Changed: new installs keep their data in a `CouchTomato` folder (`~/.couchtomato`, `~/Library/Application Support/CouchTomato`, `%APPDATA%\CouchTomato`) and log to `CouchTomato.log`. An install that already has a CouchPotato data folder keeps using it, and old log files are renamed so the Logs page keeps its history. Fixed: on macOS the app used `~/.couchpotato` and reported itself as `linux` (Python 3 changed the platform name); existing Mac data there is kept.
+- Changed: requests to Newznab/Torznab indexers, SABnzbd, OMDb and Hadouken now identify as `CouchTomato 4.0.x` (User-Agent) instead of `CouchPotato 4.0.x`.
+- Changed: the app now calls itself CouchTomato everywhere you read it — the gear menu (About, Restart, Shutdown), the setup wizard, the About page, the update screen, the bookmarklet, and the sender name and icon of notifications (Discord, Slack, Plex, Emby, Boxcar, Toasty, Growl, NZBGet log lines).
+- Fixed: Restart (gear menu) now restarts the app in place. In Docker it used to stop the container unless it had a restart policy, under systemd it came back only through the service's own restart rule, and the macOS/Windows/Linux app builds didn't come back at all.
+- New: an Unraid template (`packaging/unraid/couchtomato.xml`) with Unraid's usual folders and user (99:100).
+- New: Overseerr, Jellyseerr and Seerr can use CouchTomato as their Radarr server. A movie requested there lands in Wanted, and their scan shows what is wanted and what is downloaded. See README → Providers & Downloaders.
+
 ### v4.0.80 (2026-11-28)
 
 - Fix: Trakt could sign you out when its 6-hourly renewal and the watchlist check renewed the sign-in at the same moment. Renewals now run one at a time, and a refused renewal logs Trakt's reason.

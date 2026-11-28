@@ -1,6 +1,5 @@
 from uuid import uuid4
 import os
-import platform
 import signal
 import time
 import traceback
@@ -104,7 +103,7 @@ class Core(Plugin):
 
     def checkDataDir(self):
         if isSubFolder(Env.get('data_dir'), Env.get('app_dir')):
-            log.error('You should NOT use your CouchPotato directory to save your settings in. Files will get overwritten or be deleted.')
+            log.error('You should NOT use your CouchTomato program directory to save your settings in. Files will get overwritten or be deleted.')
 
         return True
 
@@ -231,7 +230,7 @@ class Core(Plugin):
         ver = fireEvent('updater.info', single = True) or {'version': {}}
 
         if os.name == 'nt': platf = 'windows'
-        elif 'Darwin' in platform.platform(): platf = 'osx'
+        elif sys.platform == 'darwin': platf = 'osx'
         else: platf = 'linux'
 
         return '%s - %s-%s - v2' % (platf, ver.get('version').get('type') or 'unknown', ver.get('version').get('hash') or 'unknown')

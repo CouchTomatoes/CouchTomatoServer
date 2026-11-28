@@ -783,7 +783,7 @@ class Renamer(Plugin):
         if not tag:
             return
 
-        text = """This file is from CouchPotato
+        text = """This file is from CouchTomato
 It has marked this release as "%s"
 This file hides the release from the renamer
 Remove it if you want it to be renamed (again, or at least let it try again)
@@ -1461,7 +1461,7 @@ config = [{
                 {
                     'name': 'from',
                     'type': 'directory',
-                    'description': 'Folder where CP searches for movies.',
+                    'description': 'Folder where CouchTomato searches for movies.',
                 },
                 {
                     'name': 'to',

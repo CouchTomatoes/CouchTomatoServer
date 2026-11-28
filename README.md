@@ -63,6 +63,13 @@ Twitter, and more)
 **Trakt:** imports your Trakt watchlist and can add finished downloads to your Trakt collection.
 CouchTomato uses Trakt but is not endorsed or certified by Trakt. See [PRIVACY.md](PRIVACY.md).
 
+**Overseerr / Jellyseerr / Seerr:** CouchTomato answers the Radarr API they use, so requests made there
+land in Wanted here. In the request app: Settings → Services → Add Radarr Server; hostname and port =
+CouchTomato's, API key = CouchTomato's (Settings → General → Advanced), URL base = CouchTomato's URL base
+(empty unless you set one). Press Test, pick a quality profile and the root folder, save. "Enable Scan" lets
+the request app show Wanted movies as processing and downloaded ones as available. Removing a movie there
+removes it from Wanted only; a downloaded movie and its files are never deleted from the request app.
+
 ## Screenies
 
 The new interface, page by page ([all screens on the wiki](https://github.com/CouchTomatoes/CouchTomatoServer/wiki/Screens)). It is being built one
@@ -124,7 +131,7 @@ sure that is installed too.
 * Install [Python 3.11+](https://www.python.org/downloads/) and [git](https://git-scm.com/)
 * Clone the repo: `git clone https://github.com/CouchTomatoes/CouchTomatoServer.git`
 * Install dependencies: `pip install -r requirements.txt`
-* Start it: `python3 CouchTomatoServer/CouchPotato.py`
+* Start it: `python3 CouchTomatoServer/CouchTomato.py` (the old `CouchPotato.py` still works)
 * Your browser should open up, but if it doesn't go to `http://localhost:5050/`
 
 Prefer a packaged build instead? See the [Installation wiki page](https://github.com/CouchTomatoes/CouchTomatoServer/wiki/Installation) for
@@ -168,6 +175,7 @@ docker run -d --name couchtomato -p 5050:5050 \
 * Files are created as `PUID:PGID`, so they belong to your user on the host.
 * **Updating:** `docker compose pull && docker compose up -d`. Inside Docker the app tells you when a new
   version is out but never replaces itself; pin a version with a tag like `:4.0.72` instead of `:latest`.
+* **Unraid:** use the template in [`packaging/unraid`](packaging/unraid/README.md).
 * Moving from CouchPotato? Point `/config` at a copy of your old data folder. See
   [Migrating from CouchPotato](https://github.com/CouchTomatoes/CouchTomatoServer/wiki/Migration).
 

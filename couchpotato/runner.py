@@ -18,7 +18,7 @@ from couchpotato import KeyHandler, LoginHandler, LogoutHandler
 from couchpotato.api import NonBlockHandler, ApiHandler
 from couchpotato.core.event import fireEventAsync, fireEvent
 from couchpotato.core.helpers.encoding import sp
-from couchpotato.core.helpers.variable import getDataDir, tryInt, getFreeSpace
+from couchpotato.core.helpers.variable import getDataDir, tryInt, getFreeSpace, renameOldLogs
 import requests
 from requests.packages.urllib3 import disable_warnings
 from tornado.httpserver import HTTPServer
@@ -30,7 +30,7 @@ except: pass
 def getOptions(args):
 
     # Options
-    parser = ArgumentParser(prog = 'CouchPotato.py')
+    parser = ArgumentParser(prog = 'CouchTomato.py')
     parser.add_argument('--data_dir',
                         dest = 'data_dir', help = 'Absolute or ~/ path of the data dir')
     parser.add_argument('--config_file',
@@ -54,7 +54,7 @@ def getOptions(args):
         options.config_file = os.path.join(data_dir, 'settings.conf')
 
     if not options.pid_file:
-        options.pid_file = os.path.join(data_dir, 'couchpotato.pid')
+        options.pid_file = os.path.join(data_dir, 'couchtomato.pid')
 
     options.config_file = os.path.expanduser(options.config_file)
     options.pid_file = os.path.expanduser(options.pid_file)
@@ -171,7 +171,7 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
     # Register environment settings
     Env.set('app_dir', sp(base_path))
     Env.set('data_dir', sp(data_dir))
-    Env.set('log_path', sp(os.path.join(log_dir, 'CouchPotato.log')))
+    Env.set('log_path', sp(renameOldLogs(log_dir)))
     Env.set('db', db)
     Env.set('http_opener', session)
     Env.set('cache_dir', cache_dir)
@@ -241,7 +241,7 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
     try:
         total_space, available_space = getFreeSpace(data_dir)
         if available_space < 100:
-            log.error('Shutting down as CP needs some space to work. You\'ll get corrupted data otherwise. Only %sMB left', available_space)
+            log.error('Shutting down as CouchTomato needs some space to work. You\'ll get corrupted data otherwise. Only %sMB left', available_space)
             return
     except:
         log.error('Failed getting diskspace: %s', traceback.format_exc())
@@ -381,7 +381,7 @@ def runCouchPotato(options, base_path, args, data_dir = None, log_dir = None, En
             try:
                 nr, msg = e
                 if nr == 48:
-                    log.info('Port (%s) needed for CouchPotato is already in use, try %s more time after few seconds', (config.get('port'), restart_tries))
+                    log.info('Port (%s) needed for CouchTomato is already in use, try %s more time after few seconds', (config.get('port'), restart_tries))
                     time.sleep(1)
                     restart_tries -= 1
 

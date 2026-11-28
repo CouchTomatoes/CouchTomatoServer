@@ -2,7 +2,7 @@
 Keeps an automatic update from leaving the app unable to start.
 
 The git updater pulls `main` and restarts. Before the restart it records the update as
-pending (the previous and the new commit) in the clone's .git directory. CouchPotato.py
+pending (the previous and the new commit) in the clone's .git directory. CouchTomato.py
 calls on_start() before it imports anything from the app, so this still runs when the
 new code can't even be imported:
 
@@ -145,7 +145,7 @@ def _duration(seconds):
 
 
 def on_start(app_dir, argv):
-    """ Called by CouchPotato.py before the app is imported. argv re-executes this process. """
+    """ Called by CouchTomato.py before the app is imported. argv re-executes this process. """
     if not _git_dir(app_dir):
         return
 

@@ -24,7 +24,7 @@ git clone https://github.com/CouchTomatoes/CouchTomatoServer.git
 cd CouchTomatoServer
 python3.11 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python CouchPotato.py            # then open http://localhost:5050/
+python CouchTomato.py            # then open http://localhost:5050/
 ```
 
 Use **Python 3.11**. Newer Pythons can show unrelated test errors.

@@ -188,7 +188,7 @@
 
 		var setting_links = [
 			new Element('a', {
-				'text': 'About CouchPotato',
+				'text': 'About CouchTomato',
 				'href': App.createUrl('settings/about')
 			}),
 			new Element('a', {
@@ -321,7 +321,7 @@
 	shutdownQA: function(){
 		var self = this;
 
-		var q = new Question('Are you sure you want to shutdown CouchPotato?', '', [{
+		var q = new Question('Are you sure you want to shut down CouchTomato?', '', [{
 			'text': 'Shutdown',
 			'class': 'shutdown red',
 			'events': {
@@ -348,7 +348,7 @@
 	restartQA: function(e, message, title){
 		var self = this;
 
-		var q = new Question('Are you sure you want to restart CouchPotato?', '', [{
+		var q = new Question('Are you sure you want to restart CouchTomato?', '', [{
 			'text': 'Restart',
 			'class': 'restart orange',
 			'events': {
@@ -464,7 +464,7 @@
 				new Element('span.or[text=or]'),
 				new Element('span.bookmarklet').adopt(
 					new Element('a.button', {
-						'text': '+CouchPotato',
+						'text': '+CouchTomato',
 						/* jshint ignore:start */
 						'href': "javascript:void((function(){var e=document.createElement('script');e.setAttribute('type','text/javascript');e.setAttribute('charset','UTF-8');e.setAttribute('src','" +
 						host_url + Api.createUrl('userscript.bookmark') +

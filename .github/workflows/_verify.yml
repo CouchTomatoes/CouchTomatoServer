@@ -34,7 +34,7 @@ jobs:
 
       - name: Byte-compile the app (catches syntax errors in modules no test imports)
         run: |
-          "$RUNNER_TEMP/venv/bin/python" -m compileall -q couchpotato CouchPotato.py update_guard.py > "$RUNNER_TEMP/compile.log" 2>&1 \
+          "$RUNNER_TEMP/venv/bin/python" -m compileall -q couchpotato CouchTomato.py CouchPotato.py update_guard.py > "$RUNNER_TEMP/compile.log" 2>&1 \
             || { grep -v SyntaxWarning "$RUNNER_TEMP/compile.log" | head -40; exit 1; }
 
       - name: Unit tests

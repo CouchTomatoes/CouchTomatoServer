@@ -63,7 +63,7 @@ config = [{
                 {
                     'name': 'bot_name',
                     'description': 'Name of bot.',
-                    'default': 'CouchPotato',
+                    'default': 'CouchTomato',
                     'advanced': True,
                 },
                 {

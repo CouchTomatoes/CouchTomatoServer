@@ -51,7 +51,7 @@ class NZBGet(DownloaderBase):
         rpc = self.getRPC()
 
         try:
-            if rpc.writelog('INFO', 'CouchPotato connected to drop off %s.' % nzb_name):
+            if rpc.writelog('INFO', 'CouchTomato connected to drop off %s.' % nzb_name):
                 log.debug('Successfully connected to NZBGet')
             else:
                 log.info('Successfully connected to NZBGet, but unable to send a message')
@@ -92,7 +92,7 @@ class NZBGet(DownloaderBase):
         rpc = self.getRPC()
 
         try:
-            if rpc.writelog('INFO', 'CouchPotato connected to test connection'):
+            if rpc.writelog('INFO', 'CouchTomato connected to test connection'):
                 log.debug('Successfully connected to NZBGet')
             else:
                 log.info('Successfully connected to NZBGet, but unable to send a message')
@@ -122,7 +122,7 @@ class NZBGet(DownloaderBase):
         rpc = self.getRPC()
 
         try:
-            if rpc.writelog('DETAIL', 'CouchPotato connected to check status'):
+            if rpc.writelog('DETAIL', 'CouchTomato connected to check status'):
                 log.debug('Successfully connected to NZBGet')
             else:
                 log.info('Successfully connected to NZBGet, but unable to send a message')
@@ -209,7 +209,7 @@ class NZBGet(DownloaderBase):
         rpc = self.getRPC()
 
         try:
-            if rpc.writelog('INFO', 'CouchPotato connected to delete some history'):
+            if rpc.writelog('INFO', 'CouchTomato connected to delete some history'):
                 log.debug('Successfully connected to NZBGet')
             else:
                 log.info('Successfully connected to NZBGet, but unable to send a message')
@@ -290,7 +290,7 @@ config = [{
                 {
                     'name': 'category',
                     'default': 'Movies',
-                    'description': 'The category CP places the nzb in. Like <strong>movies</strong> or <strong>couchpotato</strong>',
+                    'description': 'The category CouchTomato places the nzb in. Like <strong>movies</strong> or <strong>couchpotato</strong>',
                 },
                 {
                     'name': 'priority',

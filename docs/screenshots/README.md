@@ -116,3 +116,17 @@ Releases were seeded through a test-only plugin in the scratch data dir (never i
 - `2026-11-24-new-tags-on.png` — NEW tags on the History menu entry and the Settings → Screens tab, and
   the new Labels → Show NEW tags box. Unticking it (a real click) hid both tags at once, saved
   `show_new_tags = 0` to settings.conf, and they stayed hidden after a reload; ticking it showed them again.
+
+## 2026-11-28 — Radarr-compatible API for Overseerr / Jellyseerr (card #97)
+
+Jellyseerr 2.7.3 + Jellyfin 10.10.7 in Docker, CouchTomato from source on the Mac.
+
+- `2026-11-28-jellyseerr-radarr-server-test.png` — Jellyseerr's "Add Radarr Server" pointed at CouchTomato: Test
+  loaded CouchTomato's quality profiles and root folder.
+- `2026-11-28-jellyseerr-request-in-wanted.png` — Blade Runner 2049 requested in Jellyseerr, now in CouchTomato's
+  Wanted (added 28 Nov, HD profile as picked in Jellyseerr).
+- `2026-11-28-jellyseerr-matrix-available.png` — after Jellyseerr's Radarr scan, CouchTomato's downloaded The Matrix
+  shows "Available" in Jellyseerr.
+- `2026-11-28-restart-confirm.png` — the in-app Restart question (gear menu → Restart) on a local instance.
+- `2026-11-28-restart-back-up.png` — the same page after confirming: the "Restarting…" overlay cleared by itself
+  once the app answered again.

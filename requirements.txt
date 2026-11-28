@@ -3,10 +3,14 @@ bencode.py
 certifi
 chardet
 GitPython
+gntp
 httplib2
+Logr
 lxml
 pyOpenSSL
 python-dateutil
 requests
 six
 tornado
+tus.py
+xmpppy
