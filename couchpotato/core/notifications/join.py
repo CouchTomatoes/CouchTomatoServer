@@ -16,7 +16,7 @@ class Join(Notification):
     url = 'https://joinjoaomgcd.appspot.com/_ah/api/messaging/v1/sendPush?title=%s&text=%s&deviceId=%s&icon=%s'
 
     # URL for notification icon
-    icon = tryUrlencode('https://raw.githubusercontent.com/CouchPotato/CouchPotatoServer/master/couchpotato/static/images/icons/android.png')
+    icon = tryUrlencode('https://raw.githubusercontent.com/CouchTomatoes/CouchTomatoServer/main/couchpotato/static/images/icons/android.png')
 
     def notify(self, message = '', data = None, listener = None):
         if not data: data = {}

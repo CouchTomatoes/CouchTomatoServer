@@ -11,7 +11,7 @@ Page.Wizard = new Class({
 
 	headers: {
 		'welcome': {
-			'title': 'Welcome to the new CouchPotato',
+			'title': 'Welcome to CouchTomato',
 			'description': 'To get started, fill in each of the following settings as much as you can.',
 			'content': new Element('div', {
 				'styles': {

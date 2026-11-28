@@ -80,7 +80,7 @@ var UserscriptSettingTab = new Class({
 					new Element('span.or[text=or]'),
 					new Element('span.bookmarklet').adopt(
 						new Element('a.button.green', {
-							'text': '+CouchPotato',
+							'text': '+CouchTomato',
 							/* jshint ignore:start */
 							'href': "javascript:void((function(){var e=document.createElement('script');e.setAttribute('type','text/javascript');e.setAttribute('charset','UTF-8');e.setAttribute('src','" +
 							host_url + Api.createUrl('userscript.bookmark') +

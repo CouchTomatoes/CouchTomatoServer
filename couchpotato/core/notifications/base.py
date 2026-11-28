@@ -2,7 +2,6 @@ from couchpotato.api import addApiView
 from couchpotato.core.event import addEvent
 from couchpotato.core.logger import CPLog
 from couchpotato.core.media._base.providers.base import Provider
-from couchpotato.environment import Env
 
 log = CPLog(__name__)
 
@@ -11,7 +10,7 @@ class Notification(Provider):
 
     type = 'notification'
 
-    default_title = Env.get('appname')
+    default_title = 'CouchTomato'
     test_message = 'ZOMG Lazors Pewpewpew!'
 
     listen_to = [
@@ -43,7 +42,7 @@ class Notification(Provider):
         return notify
 
     def getNotificationImage(self, size = 'small'):
-        return 'https://raw.github.com/CouchPotato/CouchPotatoServer/master/couchpotato/static/images/notify.couch.%s.png' % size
+        return 'https://raw.githubusercontent.com/CouchTomatoes/CouchTomatoServer/main/couchpotato/static/images/notify.couch.%s.png' % size
 
     def _notify(self, *args, **kwargs):
         if self.isEnabled():

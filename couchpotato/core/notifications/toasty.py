@@ -22,8 +22,8 @@ class Toasty(Notification):
         data = {
             'title': self.default_title,
             'text': toUnicode(message),
-            'sender': toUnicode("CouchPotato"),
-            'image': 'https://raw.github.com/CouchPotato/CouchPotatoServer/master/couchpotato/static/images/homescreen.png',
+            'sender': toUnicode("CouchTomato"),
+            'image': 'https://raw.githubusercontent.com/CouchTomatoes/CouchTomatoServer/main/couchpotato/static/images/notify.couch.large.png',
         }
 
         try:
