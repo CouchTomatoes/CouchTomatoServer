@@ -1461,7 +1461,7 @@ config = [{
                 {
                     'name': 'from',
                     'type': 'directory',
-                    'description': 'Folder where CP searches for movies.',
+                    'description': 'Folder where CouchTomato searches for movies.',
                 },
                 {
                     'name': 'to',

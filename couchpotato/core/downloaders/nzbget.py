@@ -290,7 +290,7 @@ config = [{
                 {
                     'name': 'category',
                     'default': 'Movies',
-                    'description': 'The category CP places the nzb in. Like <strong>movies</strong> or <strong>couchpotato</strong>',
+                    'description': 'The category CouchTomato places the nzb in. Like <strong>movies</strong> or <strong>couchpotato</strong>',
                 },
                 {
                     'name': 'priority',

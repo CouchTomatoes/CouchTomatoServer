@@ -41,7 +41,7 @@ config = [{
                 },
                 {
                     'name': 'callback_host',
-                    'description': 'External reachable url to CP so put.io can do it\'s thing',
+                    'description': 'External reachable url to CouchTomato so put.io can do it\'s thing',
                 },
                 {
                     'name': 'download',
