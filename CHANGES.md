@@ -10,6 +10,8 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+### v4.0.79 (2026-11-28)
+
 * Fix: the whole web page could freeze for 30 s or more when two searches (or any two calls of the same kind)
   ran at once, e.g. adding a movie while another search was still waiting on a slow site. Pages and other
   actions now keep answering; the second call simply waits its turn in the background.
