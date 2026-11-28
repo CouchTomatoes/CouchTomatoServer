@@ -615,6 +615,11 @@ var OptionBase = new Class({
 			return;
 		}
 
+		// Screens views: pages not opened yet read App.getOption('screens') when they first build, so keep it current
+		var screens = App.getOption('screens');
+		if(self.section == 'screens' && screens && /_(view|backdrop)$/.test(self.name))
+			screens[self.name] = value;
+
 		App.fireEvent('setting.save.'+self.section+'.'+self.name, value);
 
 		Api.request('settings.save', {
