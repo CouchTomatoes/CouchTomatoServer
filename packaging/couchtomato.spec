@@ -26,7 +26,7 @@ root = os.path.dirname(os.path.abspath(SPECPATH))
 # list was built by actually running the frozen build and reading the real
 # ModuleNotFoundErrors it produced, then re-verifying with another run.
 hidden = ['telnetlib']
-for pkg in ['git', 'bs4', 'bencode', 'chardet', 'gntp', 'httplib2', 'requests', 'tornado', 'tus', 'xmpp',
+for pkg in ['git', 'bs4', 'bencode', 'chardet', 'gntp', 'httplib2', 'logr', 'requests', 'tornado', 'tus', 'xmpp',
             'xml.etree', 'distutils', 'email.mime']:
     hidden.extend(collect_submodules(pkg))
 
