@@ -3,6 +3,7 @@ bencode.py
 certifi
 chardet
 GitPython
+gntp
 httplib2
 lxml
 pyOpenSSL
