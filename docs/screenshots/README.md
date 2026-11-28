@@ -127,3 +127,6 @@ Jellyseerr 2.7.3 + Jellyfin 10.10.7 in Docker, CouchTomato from source on the Ma
   Wanted (added 28 Nov, HD profile as picked in Jellyseerr).
 - `2026-11-28-jellyseerr-matrix-available.png` — after Jellyseerr's Radarr scan, CouchTomato's downloaded The Matrix
   shows "Available" in Jellyseerr.
+- `2026-11-28-restart-confirm.png` — the in-app Restart question (gear menu → Restart) on a local instance.
+- `2026-11-28-restart-back-up.png` — the same page after confirming: the "Restarting…" overlay cleared by itself
+  once the app answered again.
