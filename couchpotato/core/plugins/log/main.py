@@ -1,12 +1,14 @@
 import os
 import re
 import traceback
+from datetime import datetime, timedelta
 
 from couchpotato.api import addApiView
 from couchpotato.core.helpers.encoding import toUnicode
 from couchpotato.core.helpers.variable import tryInt, splitString
 from couchpotato.core.logger import CPLog
 from couchpotato.core.plugins.base import Plugin
+from couchpotato.core.plugins.log.problems import groupProblems, parseTime
 from couchpotato.environment import Env
 
 
@@ -43,6 +45,21 @@ class Logging(Plugin):
         'time': '03-12 09:12:59',
         'type': 'INFO',
         'message': 'Log message'
+    }, ..]
+}"""}
+        })
+        addApiView('logging.problems', self.problems, docs = {
+            'desc': 'Errors and warnings of the last hours, grouped by what went wrong (Logs -> Problems)',
+            'params': {
+                'hours': {'desc': 'How far back. Default 24'},
+            },
+            'return': {'type': 'object', 'example': """{
+    'success': True,
+    'hours': 24,
+    'problems': [{
+        'type': 'ERROR', 'source': 'torrent.magnetdl', 'title': 'Failed to open url magnetdl.com',
+        'detail': 'NameResolutionError', 'count': 37, 'first': '11-28 09:12:59', 'last': '11-28 12:01:00',
+        'last_ago': 120, 'lines': [{'time': .., 'type': .., 'message': ..}, ..]
     }, ..]
 }"""}
         })
@@ -127,6 +144,33 @@ class Logging(Plugin):
         return {
             'success': True,
             'log': log_lines,
+        }
+
+    def problems(self, hours = 24, **kwargs):
+
+        hours = max(1, min(tryInt(hours, 24), 24 * 30))
+        now = datetime.now()
+        since = now - timedelta(hours = hours)
+
+        lines = []
+        for x in range(0, 50):
+            path = '%s%s' % (Env.get('log_path'), '.%s' % x if x > 0 else '')
+            if not os.path.isfile(path):
+                break
+
+            with open(path, 'r', errors = 'replace') as f:
+                file_lines = self.toList(f.read())
+            lines.extend(file_lines)
+
+            # Files get older as x grows: stop once this one starts before the window
+            first = parseTime(file_lines[0]['time'], now) if file_lines else None
+            if first and first < since:
+                break
+
+        return {
+            'success': True,
+            'hours': hours,
+            'problems': groupProblems(lines, now, hours = hours),
         }
 
     def toList(self, log_content = ''):

@@ -10,6 +10,11 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+* New: Logs has Lines and Problems views next to Classic. Lines: one readable line each, with All / Errors / Info /
+  Debug buttons, a log-file picker, Clear and Report a bug. Problems: the errors and warnings of the last 24 hours,
+  the same failure grouped into one card with how often it happened and "Show lines". Switch at the top right of Logs,
+  or Settings → Screens. "Report a bug" now opens CouchTomato's GitHub issues, not the dead CouchPotato ones.
+* Fixed: changing a view in Settings → Screens now applies to a page you open afterwards without reloading.
 * New: Settings has Tabs and Overview views next to Classic. Tabs: a compact menu on the left and each group under
   a grey bar with its on/off switch. Overview: one card per section saying what is switched on; click a card to open
   it. Switch at the top of Settings, or Settings → Screens.
