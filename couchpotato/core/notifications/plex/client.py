@@ -43,7 +43,7 @@ class PlexClientHTTP(PlexClientProtocol):
 
         data = {
             'command': 'ExecBuiltIn',
-            'parameter': 'Notification(CouchPotato, %s)' % message
+            'parameter': 'Notification(CouchTomato, %s)' % message
         }
 
         return self.request(data, client)
@@ -81,7 +81,7 @@ class PlexClientJSON(PlexClientProtocol):
             return None
 
         params = {
-            'title': 'CouchPotato',
+            'title': 'CouchTomato',
             'message': message
         }
         return self.request('GUI.ShowNotification', params, client)

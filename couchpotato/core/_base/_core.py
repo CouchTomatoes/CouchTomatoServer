@@ -104,7 +104,7 @@ class Core(Plugin):
 
     def checkDataDir(self):
         if isSubFolder(Env.get('data_dir'), Env.get('app_dir')):
-            log.error('You should NOT use your CouchPotato directory to save your settings in. Files will get overwritten or be deleted.')
+            log.error('You should NOT use your CouchTomato program directory to save your settings in. Files will get overwritten or be deleted.')
 
         return True
 

@@ -10,6 +10,7 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+- Changed: the app now calls itself CouchTomato everywhere you read it — the gear menu (About, Restart, Shutdown), the setup wizard, the About page, the update screen, the bookmarklet, and the sender name and icon of notifications (Discord, Slack, Plex, Emby, Boxcar, Toasty, Growl, NZBGet log lines).
 - Fixed: Restart (gear menu) now restarts the app in place. In Docker it used to stop the container unless it had a restart policy, under systemd it came back only through the service's own restart rule, and the macOS/Windows/Linux app builds didn't come back at all.
 - New: an Unraid template (`packaging/unraid/couchtomato.xml`) with Unraid's usual folders and user (99:100).
 - New: Overseerr, Jellyseerr and Seerr can use CouchTomato as their Radarr server. A movie requested there lands in Wanted, and their scan shows what is wanted and what is downloaded. See README → Providers & Downloaders.

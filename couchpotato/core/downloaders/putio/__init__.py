@@ -45,7 +45,7 @@ config = [{
                 },
                 {
                     'name': 'download',
-                    'description': 'Set this to have CouchPotato download the file from Put.io',
+                    'description': 'Set this to have CouchTomato download the file from Put.io',
                     'type': 'bool',
                     'default': 0,
                 },

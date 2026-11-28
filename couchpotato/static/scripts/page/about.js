@@ -43,7 +43,7 @@ var AboutSettingTab = new Class({
 
 		var about_block;
 		self.settings.createGroup({
-			'label': 'About This CouchPotato',
+			'label': 'About This CouchTomato',
 			'name': 'variables'
 		}).inject(self.content).adopt(
 			(about_block = new Element('dl.info')).adopt(
@@ -91,12 +91,12 @@ var AboutSettingTab = new Class({
 			Updater.addEvent('loaded', self.fillVersion.bind(self));
 
 		self.settings.createGroup({
-			'name': 'Help Support CouchPotato'
+			'name': 'Help Support CouchTomato'
 		}).inject(self.content).adopt(
 			new Element('div.usenet').adopt(
 				new Element('div.text').adopt(
 					new Element('span', {
-						'text': 'Help support CouchPotato and save some money for yourself by signing up for an account at'
+						'text': 'Help support CouchTomato and save some money for yourself by signing up for an account at'
 					}),
 					new Element('a', {
 						'href': 'https://usenetserver.com/partners/?a_aid=couchpotato&a_bid=3f357c6f',

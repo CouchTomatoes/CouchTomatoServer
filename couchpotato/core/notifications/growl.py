@@ -3,7 +3,6 @@ import traceback
 from couchpotato.core.event import fireEvent, addEvent
 from couchpotato.core.logger import CPLog
 from couchpotato.core.notifications.base import Notification
-from couchpotato.environment import Env
 from gntp import notifier
 
 
@@ -33,7 +32,7 @@ class Growl(Notification):
             port = self.conf('port')
 
             self.growl = notifier.GrowlNotifier(
-                applicationName = Env.get('appname'),
+                applicationName = 'CouchTomato',
                 notifications = ['Updates'],
                 defaultNotifications = ['Updates'],
                 applicationIcon = self.getNotificationImage('medium'),

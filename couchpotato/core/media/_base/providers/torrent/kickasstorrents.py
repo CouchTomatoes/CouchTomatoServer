@@ -160,7 +160,7 @@ config = [{
                     'name': 'domain',
                     'advanced': True,
                     'label': 'Proxy server',
-                    'description': 'Domain for requests, keep empty to let CouchPotato pick.',
+                    'description': 'Domain for requests, keep empty to let CouchTomato pick.',
                 },
                 {
                     'name': 'seed_ratio',
