@@ -10,6 +10,10 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+### v4.0.80 (2026-11-28)
+
+- Fix: Trakt could sign you out when its 6-hourly renewal and the watchlist check renewed the sign-in at the same moment. Renewals now run one at a time, and a refused renewal logs Trakt's reason.
+
 ### v4.0.79 (2026-11-28)
 
 * Fix: the whole web page could freeze for 30 s or more when two searches (or any two calls of the same kind)

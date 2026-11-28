@@ -1,4 +1,5 @@
 import json
+import threading
 import time
 import traceback
 
@@ -29,6 +30,13 @@ class TraktBase(Provider):
     timeout = (3, 15)  # short connect timeout: a dead IPv6 route must not stall a sign-in poll
 
     refresh_margin = 12 * 3600  # renew the token once it has less than this left
+
+    # One renewal at a time. The 6-hourly renewal job and the watchlist automation (every call() renews first)
+    # can fire in the same second from different threads. Both then sent the same refresh token: Trakt
+    # accepted one, refused the replay (HTTP 400) and the new token was dead too (401 on every call) - the
+    # Pi4 lost its Trakt sign-in this way on 2026-11-27. Under the lock the second caller re-reads the expiry
+    # the first one just saved and has nothing to do.
+    refresh_lock = threading.Lock()
 
     def configured(self):
         return bool(self.client_id)
@@ -78,7 +86,12 @@ class TraktBase(Provider):
         self.conf('automation_oauth_expires', value = created + int(data.get('expires_in') or 0))
 
     def refreshToken(self):
-        """ Renew the token before it runs out. Safe to call often: it only talks to Trakt near expiry. """
+        """ Renew the token before it runs out. Safe to call often, from any thread: it only talks to Trakt
+        near expiry, and only one renewal runs at a time. """
+        with TraktBase.refresh_lock:
+            return self._refreshToken()
+
+    def _refreshToken(self):
         token = self.conf('automation_oauth_token')
         refresh_token = self.conf('automation_oauth_refresh')
         if not token or not self.configured():
@@ -117,7 +130,8 @@ class TraktBase(Provider):
             fireEvent('history.add', 'signin', detail = 'Renewed the Trakt sign-in')
             return True
 
-        log.error('Trakt refused to renew the sign-in (HTTP %s). Sign in again in Settings > Automation > Trakt', status)
+        log.error('Trakt refused to renew the sign-in (HTTP %s: %s). Sign in again in Settings > Automation > Trakt',
+                  (status, data.get('error_description') or data.get('error') or 'no reason given'))
         return False
 
 
