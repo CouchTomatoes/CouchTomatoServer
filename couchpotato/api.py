@@ -39,12 +39,20 @@ def run_async(func):
 
 @run_async
 def run_handler(route, kwargs, callback = None):
+    # Each route still runs one call at a time, but the wait happens HERE, in the
+    # worker thread. Taking the lock on Tornado's loop thread froze the whole web
+    # server while a second call to a busy route (e.g. a slow search) waited.
+    lock = api_locks.get(route)
+    if lock: lock.acquire()
     try:
-        res = api[route](**kwargs)
+        try:
+            res = api[route](**kwargs)
+        except:
+            log.error('Failed doing api request "%s": %s', (route, traceback.format_exc()))
+            res = {'success': False, 'error': 'Failed returning results'}
         callback(res, route)
-    except:
-        log.error('Failed doing api request "%s": %s', (route, traceback.format_exc()))
-        callback({'success': False, 'error': 'Failed returning results'}, route)
+    finally:
+        if lock: lock.release()
 
 
 # NonBlock API handler
@@ -103,8 +111,6 @@ class ApiHandler(RequestHandler):
         if route in api_locks and not api_locks.get(route):
             api_locks[route] = threading.Lock()
 
-        api_locks[route].acquire()
-
         try:
 
             kwargs = {}
@@ -130,13 +136,10 @@ class ApiHandler(RequestHandler):
             except:
                 log.error('Failed write error "%s": %s', (route, traceback.format_exc()))
 
-            self.unlock()
-
     post = get
 
     def taskFinished(self, result, route):
         main_ioloop.add_callback(self.sendData, result, route)
-        self.unlock()
 
     def sendData(self, result, route):
 
@@ -158,10 +161,6 @@ class ApiHandler(RequestHandler):
                 log.debug('Failed doing request, probably already closed: %s', (traceback.format_exc()))
                 try: self.finish({'success': False, 'error': 'Failed returning results'})
                 except: pass
-
-    def unlock(self):
-        try: api_locks[self.route].release()
-        except: pass
 
 
 def addApiView(route, func, static = False, docs = None, **kwargs):

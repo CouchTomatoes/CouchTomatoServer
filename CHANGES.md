@@ -10,6 +10,9 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+* Fix: the whole web page could freeze for 30 s or more when two searches (or any two calls of the same kind)
+  ran at once, e.g. adding a movie while another search was still waiting on a slow site. Pages and other
+  actions now keep answering; the second call simply waits its turn in the background.
 * New: Logs has Lines and Problems views next to Classic. Lines: one readable line each, with All / Errors / Info /
   Debug buttons, a log-file picker, Clear and Report a bug. Problems: the errors and warnings of the last 24 hours,
   the same failure grouped into one card with how often it happened and "Show lines". Switch at the top right of Logs,
