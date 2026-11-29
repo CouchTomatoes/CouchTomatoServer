@@ -4,6 +4,7 @@ from couchpotato import get_db
 from couchpotato.api import addApiView
 from couchpotato.core.event import addEvent
 from couchpotato.core.helpers.encoding import toUnicode
+from couchpotato.core.helpers.variable import tryInt
 from couchpotato.core.logger import CPLog
 from couchpotato.core.plugins.base import Plugin
 from .index import CategoryIndex, CategoryMediaIndex
@@ -54,7 +55,7 @@ class CategoryPlugin(Plugin):
 
             category = {
                 '_t': 'category',
-                'order': kwargs.get('order', 999),
+                'order': tryInt(kwargs.get('order', 999), 999),  # the 'category' index key is an int ('i')
                 'label': toUnicode(kwargs.get('label', '')),
                 'ignored': toUnicode(kwargs.get('ignored', '')),
                 'preferred': toUnicode(kwargs.get('preferred', '')),
