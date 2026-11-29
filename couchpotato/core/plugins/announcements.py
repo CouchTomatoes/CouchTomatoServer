@@ -67,7 +67,7 @@ class Announcements(Plugin):
             data = self.urlopen(self.releases_url, timeout = TIMEOUT, show_error = False,
                                 headers = {'Accept': 'application/vnd.github+json'})
             if isinstance(data, bytes):
-                data = data.decode('utf-8', 'replace')  # not toUnicode(): it turns bytes into their b'...' repr
+                data = data.decode('utf-8', 'replace')  # explicit; toUnicode() returned the b'...' repr before #151
             releases = json.loads(data) if data else []
         except Exception as e:
             log.debug('Announcements could not read the releases feed: %s', e)

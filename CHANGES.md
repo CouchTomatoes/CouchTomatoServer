@@ -9,6 +9,7 @@ Releases up to v4.0.69 have their notes on the
 [GitHub Releases page](https://github.com/CouchTomatoes/CouchTomatoServer/releases).
 
 ### Unreleased
+- Fixed: text downloaded from sites and providers is decoded properly instead of being read as `b'...'`; checks on pages with accented letters, quotes or line breaks (e.g. "nothing found" or login-failed messages) now match (#151).
 - Fixed: saving a setting whose value is `true`/`false` (or that has no value) no longer fails with "Failed returning results" and an error in the log; true/false are saved as 1/0 like every other on/off setting (#150).
 - Fixed: the installed apps (macOS .dmg, Linux AppImage, Windows installer/zip) show their real version instead of "unknown", tell you when a newer release is out with a "download" link (instead of an update button that could not work), and no longer leave out the renamer, Newznab, Torznab, PassThePopcorn, NZBClub and Kodi/WDTV metadata plugins (#148).
 - Fixed: `--daemon` (with `--pid_file`) works on Python 3 again: the app starts in the background, writes its pid file, comes back as a daemon after Restart and removes the pid file when stopped; before, it exited silently with nothing running (#145).
