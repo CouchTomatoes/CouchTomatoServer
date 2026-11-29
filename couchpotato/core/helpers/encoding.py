@@ -36,10 +36,39 @@ def simplifyString(original):
     return toUnicode(' '.join(split))
 
 
+def _decodeBytes(original):
+    try:
+        return original.decode('utf-8')
+    except UnicodeDecodeError:
+        pass
+
+    try:
+        from couchpotato.environment import Env
+        encoding = Env.get('encoding')
+        if encoding:
+            return original.decode(encoding)
+    except Exception:
+        pass
+
+    try:
+        detected = detect(original)
+        if detected.get('encoding') and (detected.get('confidence') or 0) > 0.8:
+            return original.decode(detected.get('encoding'))
+    except Exception:
+        pass
+
+    return original.decode('utf-8', 'replace')
+
+
 def toUnicode(original, *args):
     try:
         if isinstance(original, str):
             return original
+        elif isinstance(original, (bytes, bytearray)) and not args:
+            # Py2's unicode(bytes) decoded (as ascii) or raised into the fallbacks below.
+            # Py3's str(bytes) never raises: it returns the "b'...'" repr, which every
+            # caller then treated as text. Decode for real instead.
+            return _decodeBytes(bytes(original))
         else:
             try:
                 return six.text_type(original, *args)
