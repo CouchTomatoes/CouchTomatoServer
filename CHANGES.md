@@ -9,6 +9,8 @@ Releases up to v4.0.69 have their notes on the
 [GitHub Releases page](https://github.com/CouchTomatoes/CouchTomatoServer/releases).
 
 ### Unreleased
+
+### v4.0.82 (2026-11-28)
 - New: more subtitle sources. Settings → Subtitles has a switch for every source CouchPotato had: OpenSubtitles.com (with your own account and API key) and Wizdom (Hebrew) work today; SubsWiki, TheSubDB and Subscenter are listed but their sites are offline or blocked; Addic7ed, TVsubtitles, BierDopje and Subtitulos are TV-only. yts-subs.com stays the default, and Movie details → Subtitles shows which source each subtitle comes from (#47).
 - Fixed: categories work again. Adding a movie into a category, moving a movie to another category, and clicking "Add" on a movie that is already in your list no longer fail with a database error (#36).
 - CouchTomato no longer uses a CouchPotato/CouchTomato API server at all: search, movie info, suggestions, the scene check and announcements all work without it. The "CouchTomato API" setting (Settings → General → Advanced) is gone; a value saved there is ignored.
