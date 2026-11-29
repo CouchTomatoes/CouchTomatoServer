@@ -1,0 +1,208 @@
+{
+ "total_pages": 1,
+ "total_count": 15,
+ "per_page": 50,
+ "page": 1,
+ "data": [
+  {
+   "id": "10887921",
+   "type": "subtitle",
+   "attributes": {
+    "subtitle_id": "10887921",
+    "language": "en",
+    "download_count": 1659,
+    "new_download_count": 2507,
+    "hearing_impaired": true,
+    "hd": false,
+    "fps": 0.0,
+    "votes": 0,
+    "ratings": 0.0,
+    "from_trusted": false,
+    "foreign_parts_only": false,
+    "upload_date": "2026-01-04T18:32:28Z",
+    "ai_translated": false,
+    "nb_cd": 1,
+    "slug": "13471937-oppenheimer-2023",
+    "thanks": 4,
+    "machine_translated": false,
+    "release": "Oppenheimer (2023)",
+    "comments": "",
+    "legacy_subtitle_id": 13471937,
+    "legacy_uploader_id": 5597173,
+    "uploader": {
+     "uploader_id": 942651,
+     "name": "languy99",
+     "rank": "Bronze Member"
+    },
+    "feature_details": {
+     "feature_id": 1492864,
+     "feature_type": "Movie",
+     "year": 2023,
+     "title": "Oppenheimer",
+     "movie_name": "2023 - Oppenheimer",
+     "imdb_id": 15398776,
+     "tmdb_id": 872585
+    },
+    "url": null,
+    "related_links": null,
+    "files": [
+     {
+      "file_id": 11788881,
+      "cd_number": 1,
+      "file_name": "Oppenheimer (2023).eng"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10529550",
+   "type": "subtitle",
+   "attributes": {
+    "subtitle_id": "10529550",
+    "language": "en",
+    "download_count": 3939,
+    "new_download_count": 4131,
+    "hearing_impaired": true,
+    "hd": true,
+    "fps": 0.0,
+    "votes": 0,
+    "ratings": 0.0,
+    "from_trusted": false,
+    "foreign_parts_only": false,
+    "upload_date": "2025-07-18T20:34:31Z",
+    "ai_translated": false,
+    "nb_cd": 1,
+    "slug": "oppenheimer-2023-1080p-bluray-x265-yawntic_eng",
+    "thanks": 18,
+    "machine_translated": false,
+    "release": "Oppenheimer.2023.1080p.BluRay.x265-YAWNTiC_eng",
+    "comments": "",
+    "legacy_subtitle_id": 13191349,
+    "legacy_uploader_id": 10358635,
+    "uploader": {
+     "uploader_id": null,
+     "name": "Anonymous",
+     "rank": "anonymous"
+    },
+    "feature_details": {
+     "feature_id": 1492864,
+     "feature_type": "Movie",
+     "year": 2023,
+     "title": "Oppenheimer",
+     "movie_name": "2023 - Oppenheimer",
+     "imdb_id": 15398776,
+     "tmdb_id": 872585
+    },
+    "url": null,
+    "related_links": null,
+    "files": [
+     {
+      "file_id": 11432950,
+      "cd_number": 1,
+      "file_name": "Oppenheimer.2023.1080p.BluRay.x265-YAWNTiC_eng"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10529549",
+   "type": "subtitle",
+   "attributes": {
+    "subtitle_id": "10529549",
+    "language": "en",
+    "download_count": 1677,
+    "new_download_count": 1065,
+    "hearing_impaired": true,
+    "hd": true,
+    "fps": 0.0,
+    "votes": 0,
+    "ratings": 0.0,
+    "from_trusted": false,
+    "foreign_parts_only": false,
+    "upload_date": "2025-07-18T20:34:17Z",
+    "ai_translated": false,
+    "nb_cd": 1,
+    "slug": "oppenheimer-2023-1080p-bluray-x265-yawntic_eng-sdh",
+    "thanks": 6,
+    "machine_translated": false,
+    "release": "Oppenheimer.2023.1080p.BluRay.x265-YAWNTiC_eng SDH",
+    "comments": "",
+    "legacy_subtitle_id": 13191348,
+    "legacy_uploader_id": 10358635,
+    "uploader": {
+     "uploader_id": null,
+     "name": "Anonymous",
+     "rank": "anonymous"
+    },
+    "feature_details": {
+     "feature_id": 1492864,
+     "feature_type": "Movie",
+     "year": 2023,
+     "title": "Oppenheimer",
+     "movie_name": "2023 - Oppenheimer",
+     "imdb_id": 15398776,
+     "tmdb_id": 872585
+    },
+    "url": null,
+    "related_links": null,
+    "files": [
+     {
+      "file_id": 11432949,
+      "cd_number": 1,
+      "file_name": "Oppenheimer.2023.1080p.BluRay.x265-YAWNTiC_eng SDH"
+     }
+    ]
+   }
+  },
+  {
+   "id": "8438109",
+   "type": "subtitle",
+   "attributes": {
+    "subtitle_id": "8438109",
+    "language": "en",
+    "download_count": 8048,
+    "new_download_count": 9421,
+    "hearing_impaired": true,
+    "hd": true,
+    "fps": 23.976,
+    "votes": 1,
+    "ratings": 10.0,
+    "from_trusted": false,
+    "foreign_parts_only": false,
+    "upload_date": "2024-07-23T19:15:28Z",
+    "ai_translated": false,
+    "nb_cd": 1,
+    "slug": "oppenheimer-2023-1080p-uhd-bluray-ddp-5-1-hdr10-x265-c0ke",
+    "thanks": 17,
+    "machine_translated": false,
+    "release": "Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE",
+    "comments": "Position Corrected. Italics Removed.",
+    "legacy_subtitle_id": 12361011,
+    "legacy_uploader_id": 10017216,
+    "uploader": {
+     "uploader_id": 320034,
+     "name": "imam00",
+     "rank": "VIP Member"
+    },
+    "feature_details": {
+     "feature_id": 1492864,
+     "feature_type": "Movie",
+     "year": 2023,
+     "title": "Oppenheimer",
+     "movie_name": "2023 - Oppenheimer",
+     "imdb_id": 15398776,
+     "tmdb_id": 872585
+    },
+    "url": null,
+    "related_links": null,
+    "files": [
+     {
+      "file_id": 9361924,
+      "cd_number": 1,
+      "file_name": "Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE"
+     }
+    ]
+   }
+  }
+ ]
+}

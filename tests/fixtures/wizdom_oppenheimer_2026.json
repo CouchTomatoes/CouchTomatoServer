@@ -1,0 +1,600 @@
+{
+ "title": "אופנהיימר",
+ "title_en": "Oppenheimer",
+ "year": 2023,
+ "rating": "8.70",
+ "votes": 259649,
+ "release": "7/20/2023",
+ "imdb": "tt15398776",
+ "poster": "https://image.tmdb.org/t/p/w780/oejIAXQupayIdy2H5FKXidNGj02.jpg",
+ "fanart_small": "https://image.tmdb.org/t/p/w300/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
+ "poster_small": "https://image.tmdb.org/t/p/w92/oejIAXQupayIdy2H5FKXidNGj02.jpg",
+ "genres": "ביוגרפיה / דרמה / הסטוריה",
+ "media": {
+  "video": {
+   "id": 872585,
+   "results": [
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Oppenheimer's cast on their first viewing of Christopher Nolan's film",
+     "key": "-nlQtxwdfR4",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Featurette",
+     "official": true,
+     "published_at": "2023-07-28T13:00:08.000Z",
+     "id": "64c4235295ce2400af1a8f96"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Christopher Nolan, Cillian Murphy, Emily Blunt and Matt Damon on Oppenheimer | Film4 Interview",
+     "key": "afaeQS_Lgcc",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Featurette",
+     "official": true,
+     "published_at": "2023-07-21T12:46:46.000Z",
+     "id": "64c03edc0582240151f3bc05"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "UK Premiere",
+     "key": "Z98ojw6sK_w",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Featurette",
+     "official": true,
+     "published_at": "2023-07-13T18:29:03.000Z",
+     "id": "64b049e58a0e9b0100c61482"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Opening Look",
+     "key": "sOsIKu2VAkM",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Clip",
+     "official": true,
+     "published_at": "2023-07-13T16:00:40.000Z",
+     "id": "64b040ad3e2ec800cbd1327c"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Christopher Nolan & Cast Interviews",
+     "key": "wearzXv7WIE",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Featurette",
+     "official": true,
+     "published_at": "2023-07-13T03:27:43.000Z",
+     "id": "64b001b98a0e9b00c6ce47d6"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "The Cast",
+     "key": "l5QXphRn-TM",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Featurette",
+     "official": true,
+     "published_at": "2023-07-11T14:00:34.000Z",
+     "id": "64aef62a3e2ec8014f4aaf57"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Pushing The Button",
+     "key": "Y9EiLF7l8ug",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Featurette",
+     "official": true,
+     "published_at": "2023-07-10T16:30:07.000Z",
+     "id": "64ac3c153e2ec8010dacd59e"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Shooting For IMAX",
+     "key": "jrMdXEtAse8",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Behind the Scenes",
+     "official": true,
+     "published_at": "2023-06-01T12:00:09.000Z",
+     "id": "6478a7fb0e29a200dcb99eaf"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "New Trailer",
+     "key": "uYPbbksJxIg",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Trailer",
+     "official": true,
+     "published_at": "2023-05-08T07:01:04.000Z",
+     "id": "6458a73277d23b0170372259"
+    },
+    {
+     "iso_639_1": "en",
+     "iso_3166_1": "US",
+     "name": "Official Trailer",
+     "key": "bK6ldnjE3Y0",
+     "site": "YouTube",
+     "size": 1080,
+     "type": "Trailer",
+     "official": true,
+     "published_at": "2022-12-19T00:29:01.000Z",
+     "id": "639fb365223e20007d3d3618"
+    }
+   ]
+  },
+  "images": {
+   "backdrops": [
+    {
+     "aspect_ratio": 1.778,
+     "height": 1455,
+     "iso_639_1": "en",
+     "file_path": "/1XIGI2ry4Chyl4QDiXvJYdsuRDE.jpg",
+     "vote_average": 5.388,
+     "vote_count": 4,
+     "width": 2587
+    },
+    {
+     "aspect_ratio": 1.778,
+     "height": 2160,
+     "iso_639_1": "en",
+     "file_path": "/cUIqZd6jJCbO94Txt1CkTs7MSeP.jpg",
+     "vote_average": 5.312,
+     "vote_count": 1,
+     "width": 3840
+    },
+    {
+     "aspect_ratio": 1.778,
+     "height": 2160,
+     "iso_639_1": "en",
+     "file_path": "/sHTqJPdZUS9HF0QpfQb7Z0JAKv9.jpg",
+     "vote_average": 5.258,
+     "vote_count": 6,
+     "width": 3840
+    },
+    {
+     "aspect_ratio": 1.778,
+     "height": 2160,
+     "iso_639_1": "en",
+     "file_path": "/bYPt48NSwJOdYtXvzgpN02jrphD.jpg",
+     "vote_average": 5.246,
+     "vote_count": 2,
+     "width": 3840
+    },
+    {
+     "aspect_ratio": 1.778,
+     "height": 1080,
+     "iso_639_1": "en",
+     "file_path": "/igWa67hz19TxNJka0tSbkpf1gav.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 1920
+    },
+    {
+     "aspect_ratio": 1.777,
+     "height": 1949,
+     "iso_639_1": "en",
+     "file_path": "/xEibZ6eit8WZoNeNxHi0oww3IDb.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 3464
+    }
+   ],
+   "id": 872585,
+   "logos": [
+    {
+     "aspect_ratio": 15.072,
+     "height": 194,
+     "iso_639_1": "en",
+     "file_path": "/b07VisHvZb0WzUpA8VB77wfMXwg.png",
+     "vote_average": 5.454,
+     "vote_count": 3,
+     "width": 2924
+    },
+    {
+     "aspect_ratio": 5.935,
+     "height": 402,
+     "iso_639_1": "en",
+     "file_path": "/bcNPQQ2FC6q6iSAG1PkjkczF8Fl.png",
+     "vote_average": 5.312,
+     "vote_count": 1,
+     "width": 2386
+    },
+    {
+     "aspect_ratio": 7.377,
+     "height": 228,
+     "iso_639_1": "en",
+     "file_path": "/jlmpktdWhwbpJ1tQ6lWnhL9WD05.png",
+     "vote_average": 0,
+     "vote_count": 0,
+     "width": 1682
+    }
+   ],
+   "posters": [
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+     "vote_average": 4.912,
+     "vote_count": 76,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/q2uyutja5fBQJ595oEAfticrcfU.jpg",
+     "vote_average": 5.636,
+     "vote_count": 97,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 1500,
+     "iso_639_1": "en",
+     "file_path": "/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
+     "vote_average": 5.622,
+     "vote_count": 51,
+     "width": 1000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/aqZ75oN6yd7UTShYIMNlpSdDbbH.jpg",
+     "vote_average": 5.464,
+     "vote_count": 49,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/2y48XTa483LRFIb5fDKOwr8DHWz.jpg",
+     "vote_average": 5.354,
+     "vote_count": 60,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/tKHHB6KQFQE46dMt0a8bNrTql1p.jpg",
+     "vote_average": 5.318,
+     "vote_count": 3,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/aEY57WJu84nUn0b9PknyVAPu3xX.jpg",
+     "vote_average": 5.31,
+     "vote_count": 82,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/aiFAq6HrEENrP2Hs9UCrjC9siVI.jpg",
+     "vote_average": 5.252,
+     "vote_count": 44,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/e5H3wpl1t4EOzad9LpjJAhNPka4.jpg",
+     "vote_average": 5.246,
+     "vote_count": 2,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/2j5oI4E5BRJkdU0UWaelNDo0iZZ.jpg",
+     "vote_average": 5.246,
+     "vote_count": 2,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/649ruw8GkG4Ey5JDMXxJDLC6jfD.jpg",
+     "vote_average": 5.246,
+     "vote_count": 2,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.675,
+     "height": 2048,
+     "iso_639_1": "en",
+     "file_path": "/AvqMWPV1oyhlceU9Eq0LNRkSKe7.jpg",
+     "vote_average": 5.246,
+     "vote_count": 2,
+     "width": 1382
+    },
+    {
+     "aspect_ratio": 0.707,
+     "height": 2245,
+     "iso_639_1": "en",
+     "file_path": "/uTPL8c0QHfEgENXV2a9k8TT9RhU.jpg",
+     "vote_average": 5.246,
+     "vote_count": 2,
+     "width": 1587
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/5Ay2VoX8kl2rxUghLPzpdi6z5k3.jpg",
+     "vote_average": 5.19,
+     "vote_count": 5,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/4qFBCufnzW1BubZjJoj1e5H4fhC.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.666,
+     "height": 1200,
+     "iso_639_1": "en",
+     "file_path": "/nu3oii71mRekR6beDNpiihd6GSL.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 799
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 2976,
+     "iso_639_1": "en",
+     "file_path": "/yg7B62JJbJrkBwiQrRf8vMDogLB.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 1984
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/10qD2mYnrPJbU2pcwY1vA4rP9tc.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/iNXuKsMdRkmKKOZVHAwA8nRq7Wm.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/sPSlWztwU1GsLMFXNJMnhfTDXBM.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/idq4eV7xRhEeI2JTOC2PmOjjhTk.jpg",
+     "vote_average": 5.172,
+     "vote_count": 1,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/wPYBGNV4KREkgZ4ELBZ2axd6NH6.jpg",
+     "vote_average": 5.114,
+     "vote_count": 41,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 1941,
+     "iso_639_1": "en",
+     "file_path": "/ozfh6kZUvNKhGXb8xCtVlgds8aj.jpg",
+     "vote_average": 5.106,
+     "vote_count": 2,
+     "width": 1294
+    },
+    {
+     "aspect_ratio": 0.666,
+     "height": 2560,
+     "iso_639_1": "en",
+     "file_path": "/A5DGdsvMWIDgc75qXzDIX1ufLnh.jpg",
+     "vote_average": 5.106,
+     "vote_count": 2,
+     "width": 1706
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/pEvPQPjbmMnsucqFwMq5BfsSFaJ.jpg",
+     "vote_average": 5.058,
+     "vote_count": 16,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/ekfE5ChBWPGF5p3VWhrpKgLFYwa.jpg",
+     "vote_average": 5.01,
+     "vote_count": 8,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/t2GFUkjgEfynpmxqHf60cbIrj9Y.jpg",
+     "vote_average": 5.01,
+     "vote_count": 8,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/gO6UfLfoOGnbmbrnbF3KMTNqfNC.jpg",
+     "vote_average": 5.006,
+     "vote_count": 17,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/v6614PcDdocBAKYJMkfKaLSMVJA.jpg",
+     "vote_average": 4.992,
+     "vote_count": 24,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/mgjKNDzFINGvNFtHSqzfUZ4pk6Y.jpg",
+     "vote_average": 4.956,
+     "vote_count": 18,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/ko9nLgP2RtxmWZNLutt61fMbK3v.jpg",
+     "vote_average": 4.938,
+     "vote_count": 7,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/7p4JCF9ptaE7Ptc9SLxTPv7QdfH.jpg",
+     "vote_average": 4.938,
+     "vote_count": 7,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/654EnWBbMVr3nW3uAcXMd3YrGNi.jpg",
+     "vote_average": 0,
+     "vote_count": 0,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/ApTnUHaRJKCiC0Sdirp55HLks2p.jpg",
+     "vote_average": 0,
+     "vote_count": 0,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/7gz9RTtgA4nCjycviDC9ooIRDbt.jpg",
+     "vote_average": 0,
+     "vote_count": 0,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/9Dza2lTJwepyA5RQpfePNdO54xp.jpg",
+     "vote_average": 0,
+     "vote_count": 0,
+     "width": 2000
+    },
+    {
+     "aspect_ratio": 0.667,
+     "height": 3000,
+     "iso_639_1": "en",
+     "file_path": "/hiQGRjZyNOX84EeJUOK0TXbgq0Z.jpg",
+     "vote_average": 0,
+     "vote_count": 0,
+     "width": 2000
+    }
+   ]
+  }
+ },
+ "type": "movie",
+ "fanart": "https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
+ "tmdb": 872585,
+ "subs": [
+  {
+   "id": 320550,
+   "version": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.HEVC.REMUX-FraMeSToR.heb",
+   "date": "11/15/2023",
+   "credits": "סונכרן לגרסה זו עי Blade Trinity",
+   "uploader": "www",
+   "resolution": "2160p",
+   "video_codec": "H.265",
+   "audio_codec": "DTS-HD",
+   "release_group": "FraMeSToR"
+  },
+  {
+   "id": 320308,
+   "version": "Oppenheimer.2023.IMAX.1080p.BluRay.AV1.Opus-dAV1nci",
+   "date": "11/11/2023",
+   "credits": "תרגום: dorrr",
+   "uploader": "Elia",
+   "resolution": "1080p",
+   "audio_codec": "Opus",
+   "release_group": "dAV1nci"
+  },
+  {
+   "id": 320845,
+   "version": "Oppenheimer.2023.2160p.4K.BluRay.x265.10bit.AAC5.1-",
+   "date": "11/21/2023",
+   "credits": "אולפנים",
+   "uploader": "Elia",
+   "resolution": "2160p",
+   "video_codec": "H.265",
+   "audio_codec": "AAC",
+   "release_group": "YTS.MX"
+  }
+ ]
+}
