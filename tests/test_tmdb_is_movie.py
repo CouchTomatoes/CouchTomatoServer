@@ -14,7 +14,6 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, root)
 sys.path.insert(0, os.path.join(root, 'libs'))
 
-from couchpotato.core.media.movie.providers.info import couchpotatoapi
 from couchpotato.core.media.movie.providers.info.themoviedb import TheMovieDb
 
 FIXTURES = os.path.join(root, 'couchpotato', 'core', 'media', 'movie', 'providers', 'info', 'fixtures')
@@ -61,16 +60,6 @@ class IsMovieTest(unittest.TestCase):
     def test_adding_keyword_is_accepted(self):
         # movie.add fires movie.is_movie with adding = True
         self.assertIs(tmdb(recorded('matrix_1999')).isMovie(identifier = 'tt0133093', adding = True), True)
-
-
-class ApiNoLongerAnswersTest(unittest.TestCase):
-
-    def test_api_does_not_register_is_movie_or_release_dates(self):
-        registered = []
-        with mock.patch.object(couchpotatoapi, 'addEvent', side_effect = lambda name, *a, **k: registered.append(name)):
-            couchpotatoapi.CouchPotatoApi()
-        self.assertNotIn('movie.is_movie', registered)
-        self.assertNotIn('movie.info.release_date', registered)
 
 
 if __name__ == '__main__':

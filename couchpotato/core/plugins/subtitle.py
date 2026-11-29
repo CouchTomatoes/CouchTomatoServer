@@ -1,9 +1,7 @@
-import io
 import os
 import re
 import time
 import traceback
-import zipfile
 
 from couchpotato import get_db
 from couchpotato.api import addApiView
@@ -12,6 +10,8 @@ from couchpotato.core.helpers.encoding import toUnicode, sp
 from couchpotato.core.helpers.variable import splitString, getIdentifier, getTitle
 from couchpotato.core.logger import CPLog
 from couchpotato.core.plugins.base import Plugin
+from couchpotato.core.plugins import subtitle_providers as providers
+from couchpotato.core.plugins.subtitle_providers import extractSrt, splitSlug
 from subliminal.language import Language, LANGUAGES
 from subliminal.videos import Video
 
@@ -23,14 +23,14 @@ autoload = 'Subtitle'
 
 class Subtitle(Plugin):
     """
-    Subtitles from yts-subs.com: searched by IMDb id, no account needed, and timed for the YIFY/YTS releases
-    this app mostly downloads. The services subliminal used (OpenSubtitles' old XML-RPC API, TheSubDB, Podnapisi,
-    ...) are all gone or behind Cloudflare. Each subtitle is saved as "<movie file>.<lang>.srt", the name Plex
-    and Kodi pick up next to the video.
+    Subtitles, searched by IMDb id. yts-subs.com (no account, timed for the YIFY/YTS releases this app mostly
+    downloads) is the default; the other sources are opt-in switches in Settings -> Subtitles
+    (subtitle_providers.py). Each subtitle is saved as "<movie file>.<lang>.srt", the name Plex and Kodi pick up
+    next to the video.
     """
 
-    search_url = 'https://yts-subs.com/movie-imdb/%s'
-    download_url = 'https://subtitles.yts-subs.com/subtitles/%s.zip'
+    search_url = providers.YtsSubs.search_url
+    download_url = providers.YtsSubs.download_url
 
     def __init__(self):
         addEvent('renamer.before', self.searchSingle)
@@ -77,14 +77,15 @@ class Subtitle(Plugin):
                     continue
 
                 chosen = (group.get('media') or {}).get('subtitle_choice', {}).get(lang)
-                path = self.download(identifier, lang, movie_file, release_name, slug = chosen)
+                path = self.download(identifier, lang, movie_file, release_name, slug = chosen, media = group.get('media'))
                 if path:
                     group['files']['subtitle'].append(path)
                     group['before_rename'].append(path)
                     group['subtitle_language'][path] = [lang]
                 language = languageName(lang) or lang
                 fireEvent('history.add', 'subtitle' if path else 'subfail', media = group.get('media'),
-                          detail = ('%s from yts-subs.com' if path else 'No %s subtitle on yts-subs.com yet') % language)
+                          detail = ('%s from %s' % (language, self.last_source)) if path else
+                          'No %s subtitle on %s yet' % (language, self.sourceNames(lang)))
 
             return True
         except:
@@ -109,7 +110,7 @@ class Subtitle(Plugin):
                 have = self.existingLanguages(movie_file)
                 chosen = media.get('subtitle_choice') or {}
                 for lang in self.getLanguages():
-                    if lang not in have and self.download(identifier, lang, movie_file, os.path.basename(movie_file), slug = chosen.get(lang)):
+                    if lang not in have and self.download(identifier, lang, movie_file, os.path.basename(movie_file), slug = chosen.get(lang), media = media):
                         added += 1
 
         log.info('Library subtitles: %s added, %s movies checked', (added, checked))
@@ -125,55 +126,74 @@ class Subtitle(Plugin):
             log.debug('Failed scanning %s for subtitles: %s', (movie_file, traceback.format_exc()))
             return set()
 
-    def download(self, identifier, lang, movie_file, release_name, slug = None, replace = False):
+    last_source = providers.YtsSubs.label
+
+    def enabledProviders(self, lang = None):
+        """ The switched-on providers that can search movies (in this language), yts-subs first """
+        found = []
+        for p in providers.PROVIDERS:
+            on = self.conf(p.key)
+            if p.default if on is None else on in (True, 1, '1', 'True', 'true'):
+                if p.movies and (lang is None or p.handles(lang)):
+                    found.append(p)
+        return found
+
+    def sourceNames(self, lang):
+        return ', '.join(p.label for p in self.enabledProviders(lang)) or 'any subtitle source'
+
+    def movieInfo(self, identifier, media = None):
+        info = (media or {}).get('info') or {}
+        return {'imdb': identifier, 'title': getTitle(media) if media else None, 'year': info.get('year')}
+
+    def download(self, identifier, lang, movie_file, release_name, slug = None, replace = False, media = None):
         """ Save a subtitle as "<movie file>.<lang>.srt"; returns its path or None.
 
-        :param slug: this exact yts-subs subtitle (chosen on Movie details), else the best match for the release
+        :param slug: this exact subtitle (chosen on Movie details; "<provider>:<id>", bare = yts-subs),
+                     else the best match for the release from the first switched-on source that has one
         :param replace: write over an existing subtitle, keeping it as "<name>.srt.bak"
         """
         target = '%s.%s.srt' % (os.path.splitext(movie_file)[0], lang)
         if os.path.isfile(target) and not replace:
             return target
 
-        if not slug:
-            candidates = self.candidates(identifier, lang)
-            if not candidates:
-                log.info('No %s subtitle on yts-subs for %s', (lang, identifier))
-                return None
-            best = max(candidates, key = lambda c: matchScore(c, release_name))
-            slug = best['slug']
-            name = best['releases'][0] if best['releases'] else slug
+        if slug:
+            provider, row_id = splitSlug(slug)
+            picks = [(provider, row_id, slug)] if provider else []
         else:
-            name = slug
+            picks = []
+            for provider in self.enabledProviders(lang):
+                rows = providers.safeRows(provider, self, self.movieInfo(identifier, media), lang)
+                if rows:
+                    best = max(rows, key = lambda c: matchScore(c, release_name))
+                    picks.append((provider, splitSlug(best['slug'])[1], best['releases'][0] if best['releases'] else best['slug']))
+            if not picks:
+                log.info('No %s subtitle for %s on %s', (lang, identifier, self.sourceNames(lang)))
+                return None
 
-        try:
-            data = self.urlopen(self.download_url % slug, show_error = False)
-            srt = extractSrt(data)
-        except:
-            log.info('Failed downloading subtitle %s: %s', (slug, traceback.format_exc()))
-            return None
+        for provider, row_id, name in picks:
+            try:
+                srt = provider.fetch(self, row_id)
+            except:
+                log.info('Failed downloading subtitle %s from %s: %s', (row_id, provider.label, traceback.format_exc()))
+                continue
+            if not srt:
+                log.info('No .srt inside subtitle %s from %s', (row_id, provider.label))
+                continue
 
-        if not srt:
-            log.info('No .srt inside subtitle %s', slug)
-            return None
+            if os.path.isfile(target):
+                os.replace(target, target + '.bak')
+            with open(target, 'wb') as f:
+                f.write(srt)
 
-        if os.path.isfile(target):
-            os.replace(target, target + '.bak')
-        with open(target, 'wb') as f:
-            f.write(srt)
+            self.last_source = provider.label
+            log.info('Found subtitle (%s) for %s from %s: %s', (lang, os.path.basename(movie_file), provider.label, name))
+            return target
 
-        log.info('Found subtitle (%s) for %s: %s', (lang, os.path.basename(movie_file), name))
-        return target
+        return None
 
     def candidates(self, identifier, lang):
         """ The yts-subs rows for a movie in one language; None when the page could not be read """
-        try:
-            page = self.getCache('yts-subs.%s' % identifier, self.search_url % identifier, show_error = False)
-        except Exception as e:
-            # 404 = yts-subs has no page for this movie yet (common for new releases)
-            log.info('No subtitle page on yts-subs for %s: %s', (identifier, e))
-            return None
-        return parseSubtitles(pageText(page), lang)
+        return providers.BY_KEY['yts_subs'].rows(self, {'imdb': identifier}, lang)
 
     # ----- Movie details -> Subtitles -----
 
@@ -206,13 +226,21 @@ class Subtitle(Plugin):
         movie_file, release_name = self.libraryFile(media)
 
         rows = None
+        sources = {}
         if identifier:
-            try:
-                page = self.getCache('yts-subs.%s' % identifier, self.search_url % identifier, show_error = False)
-                rows = parseSubtitles(pageText(page))
-            except Exception as e:
-                log.info('No subtitle page on yts-subs for %s: %s', (identifier, e))
-                rows = []
+            rows = []
+            for provider in self.enabledProviders():
+                if provider.key == 'yts_subs':
+                    # one page holds every language: it also fills the language menu
+                    page = provider.page(self, identifier)
+                    found = parseSubtitles(pageText(page)) if page is not None else []
+                elif provider.handles(lang):
+                    found = providers.safeRows(provider, self, self.movieInfo(identifier, media), lang) or []
+                else:
+                    continue
+                for row in found:
+                    sources[row['slug']] = provider.label
+                rows.extend(found)
 
         # Languages for the menu: Settings first, then whatever the site has for this movie
         languages = [{'code': l, 'name': languageName(l), 'count': 0} for l in settings_langs]
@@ -236,6 +264,7 @@ class Subtitle(Plugin):
             'uploader': r['uploader'],
             'rating': r['rating'],
             'made_for': madeFor(r['releases']),
+            'source': sources.get(r['slug'], providers.YtsSubs.label),
             'matches': bool(best is r and matchBonus(r, release_name) > 0),
         } for r in sorted(mine, key = lambda c: -matchScore(c, release_name))]
 
@@ -247,6 +276,7 @@ class Subtitle(Plugin):
             'language_name': languageName(lang) or lang,
             'languages': languages,
             'subtitles': subtitles,
+            'sources': [p.label for p in self.enabledProviders(lang)],
             'chosen': (media.get('subtitle_choice') or {}).get(lang),
             'in_library': bool(movie_file),
             'has_file': bool(target and os.path.isfile(target)),
@@ -255,7 +285,7 @@ class Subtitle(Plugin):
 
     def chooseView(self, id = None, language = None, slug = None, **kwargs):
         lang = languageCode(language or '')
-        if not lang or not slug or not re.match(r'^[a-z0-9-]+$', slug):
+        if not lang or not slug or not re.match(r'^([a-z0-9_]+:)?[A-Za-z0-9._-]+$', slug) or not splitSlug(slug)[0]:
             return {'success': False, 'error': 'Pick a language and a subtitle'}
 
         db = get_db()
@@ -267,9 +297,9 @@ class Subtitle(Plugin):
         movie_file, release_name = self.libraryFile(media)
         path = None
         if movie_file:
-            path = self.download(getIdentifier(media), lang, movie_file, release_name, slug = slug, replace = True)
+            path = self.download(getIdentifier(media), lang, movie_file, release_name, slug = slug, replace = True, media = media)
             if not path:
-                return {'success': False, 'error': 'Could not download that subtitle from yts-subs.com, try another one'}
+                return {'success': False, 'error': 'Could not download that subtitle from %s, try another one' % splitSlug(slug)[0].label}
 
         # Remember it: the renamer uses it when the movie arrives, and the page shows "chosen"
         media = db.get('id', media['_id'])
@@ -281,7 +311,7 @@ class Subtitle(Plugin):
         media_id = media['_id'].decode('utf-8') if isinstance(media['_id'], bytes) else media['_id']
         if path:
             fireEvent('history.add', 'subtitle', media = media,
-                      detail = '%s chosen on Movie details, from yts-subs.com' % (languageName(lang) or lang))
+                      detail = '%s chosen on Movie details, from %s' % (languageName(lang) or lang, splitSlug(slug)[0].label))
             fireEvent('notify.frontend', type = 'subtitle.saved', data = {
                 'media_id': media_id, 'language': lang, 'slug': slug, 'filename': os.path.basename(path), 'at': int(time.time())
             })
@@ -432,15 +462,6 @@ def matchBonus(candidate, release_name):
     return score
 
 
-def extractSrt(data):
-    """ The largest .srt inside a subtitle zip """
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        srts = [i for i in z.infolist() if i.filename.lower().endswith('.srt')]
-        if not srts:
-            return None
-        return z.read(max(srts, key = lambda i: i.file_size))
-
-
 config = [{
     'name': 'subtitle',
     'groups': [
@@ -448,7 +469,7 @@ config = [{
             'tab': 'renamer',
             'name': 'subtitle',
             'label': 'Download subtitles',
-            'description': 'after rename, from yts-subs.com',
+            'description': 'after rename, from yts-subs.com and the sources you switch on below',
             'options': [
                 {
                     'name': 'enabled',
@@ -468,7 +489,7 @@ config = [{
                     'default': False,
                     'type': 'bool',
                 },
-            ],
+            ] + providers.settingsOptions(),
         },
     ],
 }]

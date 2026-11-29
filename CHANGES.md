@@ -10,6 +10,14 @@ Releases up to v4.0.69 have their notes on the
 
 ### Unreleased
 
+### v4.0.82 (2026-11-28)
+- New: more subtitle sources. Settings → Subtitles has a switch for every source CouchPotato had: OpenSubtitles.com (with your own account and API key) and Wizdom (Hebrew) work today; SubsWiki, TheSubDB and Subscenter are listed but their sites are offline or blocked; Addic7ed, TVsubtitles, BierDopje and Subtitulos are TV-only. yts-subs.com stays the default, and Movie details → Subtitles shows which source each subtitle comes from (#47).
+- Fixed: categories work again. Adding a movie into a category, moving a movie to another category, and clicking "Add" on a movie that is already in your list no longer fail with a database error (#36).
+- CouchTomato no longer uses a CouchPotato/CouchTomato API server at all: search, movie info, suggestions, the scene check and announcements all work without it. The "CouchTomato API" setting (Settings → General → Advanced) is gone; a value saved there is ignored.
+- Announcements in the notification bar come from CouchTomato's GitHub Releases again ("CouchTomato v4.0.N released" with a link to its notes) instead of the dead couchpota.to message server. A first start shows only the newest release; pre-releases are never shown.
+- Fixed: Discord notifications no longer use an avatar from couchpota.to (now a parked ad domain); they show the CouchTomato icon, also on installs that saved the old default. A refused or unreachable webhook is logged instead of crashing.
+- Point CouchTomato at an old CouchPotato data folder and it now opens it: on the first start the CouchPotato (Python 2) database is copied into a CouchTomato one, with every movie, profile, quality and category; the original stays beside it as `database_py2_<time>` (#91).
+
 ### v4.0.81 (2026-11-28)
 - Fixed: put.io uploads open the torrent/NZB file in binary mode (Python 3 sent it as text).
 - Changed: the setup wizard, the download-app and renamer settings and log messages say CouchTomato instead of "CP"; the userscript installs as "CouchTomato UserScript".
