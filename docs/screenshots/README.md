@@ -130,3 +130,6 @@ Jellyseerr 2.7.3 + Jellyfin 10.10.7 in Docker, CouchTomato from source on the Ma
 - `2026-11-28-restart-confirm.png` — the in-app Restart question (gear menu → Restart) on a local instance.
 - `2026-11-28-restart-back-up.png` — the same page after confirming: the "Restarting…" overlay cleared by itself
   once the app answered again.
+- `2026-11-28-category-add-search.png` — search result for Paddington 2 with the new "Family" category picked, just
+  before Add (it was saved into Family).
+- `2026-11-28-category-readd-ok.png` — the same movie added again while "Already in wanted list" (#36): no error.

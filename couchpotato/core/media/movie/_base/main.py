@@ -172,7 +172,10 @@ class MovieBase(MovieTypeBase):
                             fireEvent('release.delete', release['_id'], single = True)
 
                 m['profile_id'] = (params.get('profile_id') or default_profile.get('_id')) if not previous_profile else previous_profile
-                m['category_id'] = cat_id if cat_id is not None and len(cat_id) > 0 else (m.get('category_id') or None)
+                if cat_id is not None and len(cat_id) > 0:
+                    m['category_id'] = cat_id if cat_id != '-1' else None  # -1 = the UI's "no category"
+                else:
+                    m['category_id'] = m.get('category_id') or None
                 m['last_edit'] = int(time.time())
                 m['tags'] = []
 
@@ -247,7 +250,8 @@ class MovieBase(MovieTypeBase):
 
                     cat_id = kwargs.get('category_id')
                     if cat_id is not None:
-                        m['category_id'] = cat_id if len(cat_id) > 0 else m['category_id']
+                        if len(cat_id) > 0:
+                            m['category_id'] = cat_id if cat_id != '-1' else None  # -1 = the UI's "no category"
 
                     # Remove releases
                     for rel in fireEvent('release.for_media', m['_id'], single = True):
