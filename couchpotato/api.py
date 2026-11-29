@@ -21,6 +21,18 @@ log = CPLog(__name__)
 # scheduled that way silently vanish and API responses never get sent.
 main_ioloop = IOLoop.current()
 
+
+def renewMainIOLoop():
+    # Call in the child right after a daemon fork. The loop above was made before the fork,
+    # and on macOS/BSD its kqueue does not survive fork(), so server.listen() failed with
+    # EBADF (Linux's epoll is inherited, but sharing it with the dead parent is no better).
+    # Modules that import main_ioloop later (the plugins) get this fresh one.
+    global main_ioloop
+    import asyncio
+    asyncio.set_event_loop(asyncio.new_event_loop())
+    main_ioloop = IOLoop.current()
+    return main_ioloop
+
 api = {}
 api_locks = {}
 api_nonblock = {}
