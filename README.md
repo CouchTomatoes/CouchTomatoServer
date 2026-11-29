@@ -113,15 +113,11 @@ Screenshots of the app as it is today, taken during real browser-driven testing,
 </tbody>
 </table>
 
-> **Note on the CouchPotatoApi provider:** upstream CouchPotato shipped with a built-in provider
-> (`couchpotato/core/media/movie/providers/info/couchpotatoapi.py`) that calls a hosted backend at
-> `api.couchpota.to` for search suggestions, release validation, ETA data, and update messages. That domain
-> is now parked/for sale and the hosted service is gone, so this provider fails in CouchTomato. The backend's
-> source code is still available at [CouchPotato/CouchPotatoAPI](https://github.com/CouchPotato/CouchPotatoAPI)
-> if it's ever worth self-hosting a replacement; tracked as a known issue rather than something fixable by a
-> client-side code change alone. That repo is archived (read-only since 2021), Node.js/Express, has no
-> license file, and its own README admits setup isn't documented ("I don't really have the steps on how to
-> get it running") — self-hosting it would mean reverse-engineering an abandoned app, not a quick deploy.
+> **No API server, no sign-ups:** upstream CouchPotato depended on its own hosted backend at
+> `api.couchpota.to` (search, movie info, "is it a movie", release dates, suggestions, scene-release check,
+> announcements). That service is gone and the domain is parked. CouchTomato needs no server of its own:
+> movie data comes from TMDB, OMDb and fanart.tv with keys built in, the scene check asks the public pre
+> databases, and announcements come from this repo's GitHub Releases.
 
 ## Running from Source
 
