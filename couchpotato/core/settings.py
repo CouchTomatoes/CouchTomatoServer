@@ -329,6 +329,18 @@ class Settings(object):
         option = kwargs.get('name')
         value = kwargs.get('value')
 
+        # The request parser turns value=true/false into a Python bool. Store it the
+        # way the settings file keeps every bool ('1'/'0'); a str is needed below.
+        if isinstance(value, bool):
+            value = '1' if value else '0'
+
+        if value is None:
+            self.log.warning('Option "%s.%s" not saved: no value given', (section, option))
+            return {
+                'success': False,
+                'error': 'No value given',
+            }
+
         if not self.isOptionWritable(section, option):
             self.log.warning('Option "%s.%s" isn\'t writable', (section, option))
             return {
