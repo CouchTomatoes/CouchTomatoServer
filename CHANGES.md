@@ -9,6 +9,7 @@ Releases up to v4.0.69 have their notes on the
 [GitHub Releases page](https://github.com/CouchTomatoes/CouchTomatoServer/releases).
 
 ### Unreleased
+- CouchTomato no longer uses a CouchPotato/CouchTomato API server at all: search, movie info, suggestions, the scene check and announcements all work without it. The "CouchTomato API" setting (Settings → General → Advanced) is gone; a value saved there is ignored.
 - Announcements in the notification bar come from CouchTomato's GitHub Releases again ("CouchTomato v4.0.N released" with a link to its notes) instead of the dead couchpota.to message server. A first start shows only the newest release; pre-releases are never shown.
 - Fixed: Discord notifications no longer use an avatar from couchpota.to (now a parked ad domain); they show the CouchTomato icon, also on installs that saved the old default. A refused or unreachable webhook is logged instead of crashing.
 - Point CouchTomato at an old CouchPotato data folder and it now opens it: on the first start the CouchPotato (Python 2) database is copied into a CouchTomato one, with every movie, profile, quality and category; the original stays beside it as `database_py2_<time>` (#91).

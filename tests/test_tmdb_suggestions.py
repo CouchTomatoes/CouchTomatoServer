@@ -14,7 +14,6 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, root)
 sys.path.insert(0, os.path.join(root, 'libs'))
 
-from couchpotato.core.media.movie.providers.info import couchpotatoapi
 from couchpotato.core.media.movie.providers.info.themoviedb import TheMovieDb, rankRecommendations
 
 FIXTURES = os.path.join(root, 'couchpotato', 'core', 'media', 'movie', 'providers', 'info', 'fixtures')
@@ -86,12 +85,6 @@ class SuggestTest(unittest.TestCase):
         calls = []
         found = fakeTmdb(calls).getSuggestions(movies = ['tt0000001'])
         self.assertEqual(found, [])
-
-    def test_api_no_longer_answers_suggest(self):
-        registered = []
-        with mock.patch.object(couchpotatoapi, 'addEvent', side_effect = lambda name, *a, **k: registered.append(name)):
-            couchpotatoapi.CouchPotatoApi()
-        self.assertNotIn('movie.suggest', registered)
 
 
 class ForgetCachedTest(unittest.TestCase):
