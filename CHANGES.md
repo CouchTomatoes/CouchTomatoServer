@@ -9,6 +9,7 @@ Releases up to v4.0.69 have their notes on the
 [GitHub Releases page](https://github.com/CouchTomatoes/CouchTomatoServer/releases).
 
 ### Unreleased
+- Fixed: the Linux downloads (.tar.gz and .AppImage, x64 and arm64) start on Debian 12, Raspberry Pi OS 12 and Ubuntu 22.04 again; they needed glibc 2.38 and stopped with "GLIBC_2.38 not found".
 
 ### v4.0.82 (2026-11-28)
 - New: more subtitle sources. Settings → Subtitles has a switch for every source CouchPotato had: OpenSubtitles.com (with your own account and API key) and Wizdom (Hebrew) work today; SubsWiki, TheSubDB and Subscenter are listed but their sites are offline or blocked; Addic7ed, TVsubtitles, BierDopje and Subtitulos are TV-only. yts-subs.com stays the default, and Movie details → Subtitles shows which source each subtitle comes from (#47).

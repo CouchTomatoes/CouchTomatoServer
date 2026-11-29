@@ -267,7 +267,10 @@ jobs:
 
   build-linux:
     needs: release
-    runs-on: ubuntu-latest
+    # Ubuntu 22.04 (glibc 2.35) on purpose: a PyInstaller bundle only runs on systems with the
+    # build host's glibc or newer. ubuntu-latest/24.04 (glibc 2.39) made the bundles fail on
+    # Debian 12 and Raspberry Pi OS 12 (glibc 2.36) with "GLIBC_2.38 not found".
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -311,7 +314,10 @@ jobs:
 
   build-linux-arm64:
     needs: release
-    runs-on: ubuntu-24.04-arm
+    # Ubuntu 22.04 (glibc 2.35) on purpose: a PyInstaller bundle only runs on systems with the
+    # build host's glibc or newer. ubuntu-latest/24.04 (glibc 2.39) made the bundles fail on
+    # Debian 12 and Raspberry Pi OS 12 (glibc 2.36) with "GLIBC_2.38 not found".
+    runs-on: ubuntu-22.04-arm
     continue-on-error: true # new/preview hosted runner label - don't block the rest of the release if it's unavailable
     steps:
       - name: Checkout
