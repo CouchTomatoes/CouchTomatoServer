@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import sys
 import tarfile
 import time
 import traceback
@@ -39,6 +40,8 @@ class Updater(Plugin):
             self.updater = DesktopUpdater()
         elif os.environ.get('COUCHTOMATO_DOCKER'):
             self.updater = DockerUpdater()
+        elif getattr(sys, 'frozen', False):
+            self.updater = FrozenUpdater()
         elif os.path.isdir(os.path.join(Env.get('app_dir'), '.git')):
             git_default = 'git'
             git_command = self.conf('git_command', default = git_default)
@@ -192,6 +195,10 @@ class Updater(Plugin):
     def doUpdateView(self, **kwargs):
 
         self.check()
+        if not self.updater.can_update:
+            # Docker / the installed app: "success" here would block the page waiting for a restart that never comes
+            log.info(self.updater.how_to_update)
+            return {'success': False, 'message': self.updater.how_to_update}
         if not self.updater.update_version:
             log.error('Trying to update when no update is available.')
             success = False
@@ -243,6 +250,8 @@ class BaseUpdater(Plugin):
             'version': current_version,
             'repo_name': '%s/%s' % (self.repo_user, self.repo_name),
             'branch': current_version.get('branch', self.branch),
+            'can_update': self.can_update,
+            'how_to_update': self.how_to_update,
         }
 
     def getVersion(self):
@@ -558,6 +567,82 @@ class DockerUpdater(SourceUpdater):
             output['type'] = 'docker'
             output['repr'] = output['repr'].replace('source:', 'docker:', 1)
         return output
+
+
+def versionTuple(tag):
+    """ 'v4.0.83' -> (4, 0, 83); anything else -> None """
+    match = re.match(r'^v?(\d+)\.(\d+)\.(\d+)$', (tag or '').strip())
+    return tuple(int(x) for x in match.groups()) if match else None
+
+
+class FrozenUpdater(BaseUpdater):
+    """ A built app (the macOS .dmg, Linux AppImage, Windows installer/zip — PyInstaller, sys.frozen).
+    It can't replace itself: its Python and pip packages are frozen inside it, and on macOS rewriting
+    the signed .app would break its signature. So it reports the version it was built as (baked into
+    build-version.json by packaging/couchtomato.spec), checks GitHub Releases for a newer one and says
+    where to download it. """
+
+    can_update = False
+    releases_url = 'https://github.com/%s/%s/releases/latest' % (BaseUpdater.repo_user, BaseUpdater.repo_name)
+    how_to_update = 'This is the installed app: download the new version from ' + releases_url
+
+    def __init__(self):
+        # The bundle root: version.py and build-version.json are both put there by the spec
+        self.baked_file = os.path.join(os.path.dirname(os.path.abspath(version.__file__)), 'build-version.json')
+
+    def doUpdate(self):
+        log.info(self.how_to_update)
+        return False
+
+    def getVersion(self):
+        if not self.version:
+            output = {}
+            try:
+                with open(self.baked_file, 'r') as f:
+                    output = json.loads(f.read())
+            except Exception as e:
+                log.error('Built app has no readable build-version.json: %s', e)
+
+            tag = output.get('version')
+            sha = output.get('hash') or ''
+            output['type'] = 'app'
+            output['repr'] = 'app:(%s:%s) %s%s' % (
+                self.repo_user, self.repo_name, tag or 'dev build', (' %s' % sha[:8]) if sha else '')
+            if output.get('date'):
+                output['repr'] += ' (%s)' % datetime.fromtimestamp(output['date'])
+            self.version = output
+
+        return self.version
+
+    def latestRelease(self):
+        try:
+            url = 'https://api.github.com/repos/%s/%s/releases/latest' % (self.repo_user, self.repo_name)
+            release = json.loads(self.getCache('github.release', url = url))
+            return {
+                'version': release['tag_name'],
+                'hash': release['tag_name'],
+                'date': int(time.mktime(parse(release['published_at']).timetuple())),
+                'url': release.get('html_url') or self.releases_url,
+            }
+        except Exception as e:
+            log.warning('Failed getting the latest release from github: %s', e)
+
+        return {}
+
+    def check(self):
+        current = versionTuple(self.getVersion().get('version'))
+        try:
+            latest = self.latestRelease()
+            newest = versionTuple(latest.get('version'))
+            # A dev build (no release version) is never told to "update" to an older release
+            if current and newest and newest > current:
+                self.update_version = latest
+                self.how_to_update = 'This is the installed app: download %s from %s' % (latest['version'], latest['url'])
+            self.last_check = time.time()
+        except:
+            log.error('Failed checking for a new release: %s', traceback.format_exc())
+
+        return self.update_version is not None
 
 
 class DesktopUpdater(BaseUpdater):

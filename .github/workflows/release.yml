@@ -137,6 +137,8 @@ jobs:
           pip install pyinstaller pywin32
 
       - name: Build with PyInstaller
+        env:
+          CT_BUILD_VERSION: ${{ needs.release.outputs.version }}
         run: pyinstaller --clean --noconfirm packaging/couchtomato.spec
 
       - name: Build portable zip
@@ -214,6 +216,8 @@ jobs:
           pip install pyinstaller pywin32
 
       - name: Build with PyInstaller
+        env:
+          CT_BUILD_VERSION: ${{ needs.release.outputs.version }}
         run: pyinstaller --clean --noconfirm packaging/couchtomato.spec
 
       - name: Build portable zip
@@ -286,6 +290,8 @@ jobs:
           pip install pyinstaller
 
       - name: Build with PyInstaller
+        env:
+          CT_BUILD_VERSION: ${{ needs.release.outputs.version }}
         run: pyinstaller --clean --noconfirm packaging/couchtomato.spec
 
       - name: Package tar.gz
@@ -334,6 +340,8 @@ jobs:
           pip install pyinstaller
 
       - name: Build with PyInstaller
+        env:
+          CT_BUILD_VERSION: ${{ needs.release.outputs.version }}
         run: pyinstaller --clean --noconfirm packaging/couchtomato.spec
 
       - name: Package tar.gz
@@ -386,6 +394,8 @@ jobs:
           pip install pyinstaller pillow
 
       - name: Build with PyInstaller
+        env:
+          CT_BUILD_VERSION: ${{ needs.release.outputs.version }}
         run: pyinstaller --clean --noconfirm packaging/couchtomato.spec
 
       - name: Upload build artifact
@@ -413,6 +423,8 @@ jobs:
           pip install pyinstaller pillow
 
       - name: Build with PyInstaller
+        env:
+          CT_BUILD_VERSION: ${{ needs.release.outputs.version }}
         run: pyinstaller --clean --noconfirm packaging/couchtomato.spec
 
       - name: Upload build artifact

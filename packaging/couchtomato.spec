@@ -10,7 +10,11 @@
 # mirroring how they sit next to CouchTomato.py in a normal source checkout.
 # CouchTomato.py's own `sys.path.insert(0, .../libs)` then makes the dynamic
 # imports work at runtime the same way they do when run from source.
+import json
 import os
+import subprocess
+import tempfile
+import time
 
 from PyInstaller.utils.hooks import collect_submodules
 
@@ -26,9 +30,33 @@ root = os.path.dirname(os.path.abspath(SPECPATH))
 # list was built by actually running the frozen build and reading the real
 # ModuleNotFoundErrors it produced, then re-verifying with another run.
 hidden = ['telnetlib']
-for pkg in ['git', 'bs4', 'bencode', 'chardet', 'gntp', 'httplib2', 'logr', 'requests', 'tornado', 'tus', 'xmpp',
-            'xml.etree', 'distutils', 'email.mime']:
+# dateutil and xml.dom were missing until card #148: the built apps silently skipped the updater, renamer,
+# Newznab, Torznab, PassThePopcorn, NZBClub and Kodi/WDTV metadata plugins (the loader logs that at debug only).
+for pkg in ['git', 'bs4', 'bencode', 'chardet', 'dateutil', 'gntp', 'httplib2', 'logr', 'requests', 'six', 'tornado',
+            'tus', 'xmpp', 'xml.etree', 'xml.dom', 'xml.sax', 'xml.parsers', 'distutils', 'email.mime']:
     hidden.extend(collect_submodules(pkg))
+
+
+def bake_build_version():
+    """ A built app has no .git and no version file, so it showed version 'unknown'. The release version
+    (CT_BUILD_VERSION, set by release.yml) and the commit are written into build-version.json, which the
+    app's FrozenUpdater reads. A build without CT_BUILD_VERSION (test-macos-package.yml) still gets the commit. """
+    def git(*args):
+        try:
+            return subprocess.check_output(['git', '-C', root] + list(args), text=True).strip()
+        except Exception:
+            return ''
+    data = {
+        'version': os.environ.get('CT_BUILD_VERSION') or None,
+        'hash': os.environ.get('GITHUB_SHA') or git('rev-parse', 'HEAD') or None,
+        'date': int(git('log', '-1', '--format=%ct') or time.time()),
+    }
+    path = os.path.join(tempfile.mkdtemp(prefix='ct-build-'), 'build-version.json')
+    with open(path, 'w') as f:
+        json.dump(data, f)
+    print('Baked build version: %s' % data)
+    return path
+
 
 a = Analysis(
     [os.path.join(root, 'CouchTomato.py')],
@@ -42,6 +70,7 @@ a = Analysis(
         # `python3 CouchTomato.py` from the repo root - that entry doesn't
         # exist in a frozen build, so version.py has to be bundled explicitly.
         (os.path.join(root, 'version.py'), '.'),
+        (bake_build_version(), '.'),
     ],
     hiddenimports=hidden,
     hookspath=[],
