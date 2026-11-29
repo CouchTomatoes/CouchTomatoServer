@@ -1100,7 +1100,7 @@ var MovieDetails = new Class({
 		var list = d.subtitles || [];
 		if(!list.length){
 			new Element('div.mdx-card.mdx-note', {
-				'text': 'No ' + d.language_name + ' subtitles found for this movie on yts-subs.com.'
+				'text': 'No ' + d.language_name + ' subtitles found for this movie on ' + ((d.sources || []).join(', ') || 'yts-subs.com') + '.'
 			}).inject(body);
 			return;
 		}
@@ -1108,6 +1108,7 @@ var MovieDetails = new Class({
 		var shown = self.subs.all ? list : list.slice(0, 8);
 		shown.each(function(x){
 			var meta = [d.language_name];
+			if(x.source && (d.sources || []).length > 1) meta.push(x.source);
 			if(x.uploader) meta.push(x.uploader);
 			if(x.made_for) meta.push('made for ' + x.made_for);
 			meta.push('★ ' + x.rating);
