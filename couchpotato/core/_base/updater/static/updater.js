@@ -65,7 +65,9 @@ var UpdaterBase = new Class({
 		if(self.message) return;
 
 		var changelog = 'https://github.com/'+data.repo_name+'/compare/'+data.version.hash+'...'+data.branch;
-		if(data.update_version.changelog)
+		if(data.update_version.url)
+			changelog = data.update_version.url;
+		else if(data.update_version.changelog)
 			changelog = data.update_version.changelog + '#' + data.version.hash+'...'+data.update_version.hash;
 
 		self.message = new Element('div.message.update').adopt(
@@ -76,15 +78,37 @@ var UpdaterBase = new Class({
 				'href': changelog,
 				'text': 'see what has changed',
 				'target': '_blank'
-			}),
-			new Element('span[text=or]'),
-			new Element('a', {
-				'text': 'just update, gogogo!',
-				'events': {
-					'click': self.doUpdate.bind(self)
-				}
 			})
-		).inject(App.getBlock('footer'));
+		);
+
+		// The installed app and Docker can't replace themselves: say how instead of offering a button that can't work
+		if(data.can_update === false && data.update_version.url)
+			self.message.adopt(
+				new Element('span[text=—]'),
+				new Element('a', {
+					'href': data.update_version.url,
+					'text': 'download ' + (data.update_version.version || 'it'),
+					'target': '_blank'
+				})
+			);
+		else if(data.can_update === false)
+			self.message.adopt(
+				new Element('span', {
+					'text': '— ' + (data.how_to_update || 'update it the way you installed it')
+				})
+			);
+		else
+			self.message.adopt(
+				new Element('span[text=or]'),
+				new Element('a', {
+					'text': 'just update, gogogo!',
+					'events': {
+						'click': self.doUpdate.bind(self)
+					}
+				})
+			);
+
+		self.message.inject(App.getBlock('footer'));
 	},
 
 	doUpdate: function(){
