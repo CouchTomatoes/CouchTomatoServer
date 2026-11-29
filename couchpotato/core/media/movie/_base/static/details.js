@@ -1080,8 +1080,9 @@ var MovieDetails = new Class({
 			self.loadSubtitles(item.value);
 			self.toast('Showing ' + item.text.replace(/ \(\d+\)$/, '') + ' subtitles');
 		}).inject(head);
-		new Element('span.mdx-note', {'html': 'From yts-subs.com · no account · saved as <b></b> next to the movie, so Plex shows it'})
-			.inject(head).getElement('b').set('text', d.filename);
+		var sources = d.sources || ['yts-subs.com'];
+		new Element('span.mdx-note', {'html': 'From <i></i>' + (sources.length == 1 && sources[0] == 'yts-subs.com' ? ' · no account' : '') + ' · saved as <b></b> next to the movie, so Plex shows it'})
+			.inject(head).getElement('b').set('text', d.filename).getParent().getElement('i').set('text', sources.join(', '));
 
 		var chosen = null;
 		(d.subtitles || []).each(function(x){ if(x.slug == d.chosen) chosen = x; });

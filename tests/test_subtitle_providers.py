@@ -57,6 +57,8 @@ class SettingsTest(unittest.TestCase):
         for key in ('opensubtitles_username', 'opensubtitles_password', 'opensubtitles_api_key'):
             self.assertIn(key, opts)
         self.assertEqual(opts['opensubtitles_password']['type'], 'password')
+        self.assertEqual(opts['opensubtitles_username']['label'], 'OpenSubtitles Username')
+        self.assertEqual(opts['yts_subs']['label'], 'YTS subs')
 
     def test_settings_group_carries_the_switches(self):
         names = [o['name'] for o in subtitle.config[0]['groups'][0]['options']]

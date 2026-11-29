@@ -273,15 +273,16 @@ def settingsOptions():
     """ The Settings -> Subtitles switches, one per provider, plus their account fields """
     options = []
     for p in PROVIDERS:
+        shown = p.label.replace('.com', '').replace('yts-subs', 'YTS subs')  # the page title-cases labels
         options.append({
             'name': p.key,
-            'label': p.label,
+            'label': shown,
             'default': p.default,
             'type': 'bool',
             'description': '<a href="%s" target="_blank">%s</a> %s' % (p.site, p.site.split('//')[-1], p.note),
         })
         for name, label, kind in p.account:
-            options.append({'name': '%s_%s' % (p.key, name), 'label': '%s %s' % (p.label, label.lower()), 'type': kind})
+            options.append({'name': '%s_%s' % (p.key, name), 'label': '%s %s' % (shown, label), 'type': kind})
     return options
 
 
