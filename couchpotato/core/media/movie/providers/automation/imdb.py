@@ -95,6 +95,10 @@ class IMDBBase(Automation, RSS):
         return imdbs
 
 
+BLOCKED_NOTE = ('IMDb watchlist import found no movies. IMDb blocks automated access to watchlists, '
+                'so use the Trakt or Letterboxd watchlist import instead (Settings > Automation > Watchlists).')
+
+
 class IMDBWatchlist(IMDBBase):
 
     enabled_option = 'automation_enabled'
@@ -150,6 +154,9 @@ class IMDBWatchlist(IMDBBase):
                 except:
                     log.error('Failed loading IMDB watchlist: %s %s', (watchlist_url, traceback.format_exc()))
                     break
+
+        if not movies and any(watchlist_enablers):
+            log.warning(BLOCKED_NOTE)
 
         return movies
 
@@ -231,7 +238,10 @@ config = [{
             'list': 'watchlist_providers',
             'name': 'imdb_automation_watchlist',
             'label': 'IMDB',
-            'description': 'From any <strong>public</strong> IMDB watchlists.',
+            'description': 'From any <strong>public</strong> IMDB watchlists. '
+                           '<strong>Note:</strong> IMDb blocks automated access to watchlists, so this usually imports nothing. '
+                           'Use the <strong>Trakt</strong> or <strong>Letterboxd</strong> watchlist import instead '
+                           '(both sites can import your IMDb watchlist).',
             'options': [
                 {
                     'name': 'automation_enabled',
