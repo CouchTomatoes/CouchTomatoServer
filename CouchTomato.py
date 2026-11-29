@@ -131,11 +131,12 @@ class Loader(object):
 
     def restart(self):
         try:
-            # remove old pidfile first
+            # remove old pidfile first. Not daemon.stop(): that sends SIGTERM to the pid in
+            # the file, which is this very process.
             try:
                 if self.runAsDaemon():
                     try:
-                        self.daemon.stop()
+                        self.daemon.delpid()
                     except:
                         pass
             except:
@@ -156,6 +157,8 @@ class Loader(object):
                 from daemon import Daemon
                 self.daemon = Daemon(self.options.pid_file)
                 self.daemon.daemonize()
+                from couchpotato.api import renewMainIOLoop
+                renewMainIOLoop()
             except SystemExit:
                 raise
             except:
@@ -180,8 +183,7 @@ if __name__ == '__main__':
     except socket.error as e:
         # log when socket receives SIGINT, but continue.
         # previous code would have skipped over other types of IO errors too.
-        nr, msg = e
-        if nr != 4:
+        if e.errno != 4:
             try:
                 l.log.critical(traceback.format_exc())
             except:

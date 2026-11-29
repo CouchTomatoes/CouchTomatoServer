@@ -51,17 +51,31 @@ class Daemon():
         # redirect standard file descriptors
         sys.stdout.flush()
         sys.stderr.flush()
-        si = file(self.stdin, 'r')
-        so = file(self.stdout, 'a+')
-        se = file(self.stderr, 'a+', 0)
+        # Python 3 has no file(), and text files can't be unbuffered: open the targets
+        # in binary, dup them over fds 0-2, then close our copies.
+        si = open(self.stdin, 'rb')
+        so = open(self.stdout, 'ab+')
+        se = open(self.stderr, 'ab+', 0)
         os.dup2(si.fileno(), sys.stdin.fileno())
         os.dup2(so.fileno(), sys.stdout.fileno())
         os.dup2(se.fileno(), sys.stderr.fileno())
+        for f in (si, so, se):
+            f.close()
 
         # write pidfile
         atexit.register(self.delpid)
-        pid = str(os.getpid())
-        file(self.pidfile, 'w+').write("%s\n" % pid)
+        self.writepid()
+
+    def writepid(self):
+        with open(self.pidfile, 'w+') as pf:
+            pf.write("%s\n" % os.getpid())
+
+    def readpid(self):
+        try:
+            with open(self.pidfile, 'r') as pf:
+                return int(pf.read().strip())
+        except (IOError, OSError, ValueError):
+            return None
 
     def delpid(self):
         if os.path.exists(self.pidfile):
@@ -72,12 +86,7 @@ class Daemon():
         Start the daemon
         """
         # Check for a pidfile to see if the daemon already runs
-        try:
-            pf = file(self.pidfile, 'r')
-            pid = int(pf.read().strip())
-            pf.close()
-        except IOError:
-            pid = None
+        pid = self.readpid()
 
         if pid:
             message = "pidfile %s already exist. Daemon already running?\n"
@@ -94,12 +103,7 @@ class Daemon():
         """
 
         # Get the pid from the pidfile
-        try:
-            pf = file(self.pidfile, 'r')
-            pid = int(pf.read().strip())
-            pf.close()
-        except IOError:
-            pid = None
+        pid = self.readpid()
 
         if not pid:
             message = "pidfile %s does not exist. Daemon not running?\n"
@@ -111,12 +115,10 @@ class Daemon():
             while 1:
                 os.kill(pid, SIGTERM)
                 time.sleep(0.1)
-        except OSError as err:
-            err = str(err)
-            if err.find("No such process") > 0:
-                self.delpid()
-            else:
-                sys.exit(1)
+        except ProcessLookupError:
+            self.delpid()
+        except OSError:
+            sys.exit(1)
 
     def restart(self):
         """

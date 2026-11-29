@@ -9,6 +9,7 @@ Releases up to v4.0.69 have their notes on the
 [GitHub Releases page](https://github.com/CouchTomatoes/CouchTomatoServer/releases).
 
 ### Unreleased
+- Fixed: `--daemon` (with `--pid_file`) works on Python 3 again: the app starts in the background, writes its pid file, comes back as a daemon after Restart and removes the pid file when stopped; before, it exited silently with nothing running (#145).
 - Changed: Settings → Automation → IMDB now says that IMDb blocks automated access to watchlists and points to the Trakt or Letterboxd watchlist import; the log says the same when an IMDb watchlist returns no movies (#34).
 - Fixed: the Linux downloads (.tar.gz and .AppImage, x64 and arm64) start on Debian 12, Raspberry Pi OS 12 and Ubuntu 22.04 again; they needed glibc 2.38 and stopped with "GLIBC_2.38 not found".
 
