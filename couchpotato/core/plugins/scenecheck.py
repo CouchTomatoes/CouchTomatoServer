@@ -7,8 +7,9 @@ directly and scores the answer the same way (CouchPotatoAPI libs/providers/orlyd
   a scene release, not nuked   +40  'scene'
   nuked                        -10  'nuke', plus a penalty for each known nuke reason found in it
 
-predb.net is asked first (it knows nukes). When it can't answer (down, 429), srrdb is asked instead,
-which only knows whether the release exists, so it can give +40 but never a nuke.
+predb.net is asked first (it knows nukes). When it can't answer (down, 429), ngp.re is asked, which knows
+nukes too. When that can't answer or doesn't list the release as scene, srrdb is asked, which only knows
+whether the release exists, so it can give +40 but never a nuke.
 Answers are cached for 3 days like the API did; a failed lookup is not cached.
 """
 import json
@@ -60,6 +61,7 @@ def scoreNuke(reason):
 class SceneCheck(Plugin):
 
     predb_url = 'https://api.predb.net/?type=pre&%s'
+    ngpre_url = 'https://ngp.re/api/public/release?%s'
     srrdb_url = 'https://api.srrdb.com/v1/search/r:%s'
 
     def __init__(self):
@@ -77,6 +79,8 @@ class SceneCheck(Plugin):
             return json.loads(cached)
 
         result = self.askPredb(name)
+        if result is None:
+            result = self.askNgpre(name)
         if result is None:
             result = self.askSrrdb(name)
         if result is None:
@@ -117,6 +121,21 @@ class SceneCheck(Plugin):
             # DELPRE: the group deleted the pre, so it says nothing either way
             break
 
+        return {'score': score, 'reasons': reasons}
+
+    def askNgpre(self, name):
+        """ None when ngp.re can't answer or has no such scene release (it lists P2P releases too) """
+        answer = self.fetchJson(self.ngpre_url % tryUrlencode({'name': name}))
+        row = answer.get('data') if isinstance(answer, dict) else None
+        if not isinstance(row, dict) or row.get('source') != 'scene' \
+                or toUnicode(row.get('name') or '').lower() != name.lower():
+            return None
+
+        nuke = row.get('nuke')
+        if nuke:
+            score, reasons = scoreNuke(nuke.get('reason') if isinstance(nuke, dict) else None)
+        else:
+            score, reasons = 40, ['scene']
         return {'score': score, 'reasons': reasons}
 
     def askSrrdb(self, name):
