@@ -30,7 +30,11 @@ def recorded(name):
         return f.read()
 
 
-def checker(predb = None, srrdb = None):
+def ngpre_answer(name, source = 'scene', nuke = None):
+    return json.dumps({'data': {'name': name, 'source': source, 'nuke': nuke}}).encode('utf-8')
+
+
+def checker(predb = None, srrdb = None, ngpre = IOError('down')):
     """ A SceneCheck whose sites answer with the given bytes; an Exception instance means that site failed """
     plugin = SceneCheck.__new__(SceneCheck)  # skip __init__: no event registration
     cache = {}
@@ -39,7 +43,7 @@ def checker(predb = None, srrdb = None):
     plugin.cache = cache
 
     def urlopen(url, **kwargs):
-        answer = predb if 'predb.net' in url else srrdb
+        answer = predb if 'predb.net' in url else ngpre if 'ngp.re' in url else srrdb
         if isinstance(answer, Exception):
             raise answer
         return answer
@@ -94,7 +98,22 @@ class SceneCheckTest(unittest.TestCase):
         self.assertEqual(plugin.validate(UNKNOWN), {'score': 0, 'reasons': []})
         self.assertTrue(plugin.cache)
 
-    def test_both_down_scores_nothing_and_is_not_cached(self):
+    def test_predb_down_asks_ngpre_before_srrdb(self):
+        plugin = checker(IOError('down'), IOError('not asked'), ngpre_answer(FOUND))
+        self.assertEqual(plugin.validate(FOUND), {'score': 40, 'reasons': ['scene']})
+        self.assertEqual(plugin.urlopen.call_count, 2)
+
+    def test_ngpre_knows_nukes(self):
+        plugin = checker(IOError('down'), ngpre = ngpre_answer(NUKED, nuke = {'reason': 'bad.subs_get.rerip'}))
+        self.assertEqual(plugin.validate(NUKED), {'score': -50, 'reasons': ['nuke', 'get.rerip']})
+
+    def test_ngpre_without_a_scene_release_falls_back_to_srrdb(self):
+        for answer in (b'{"data": null}', ngpre_answer(FOUND, source = 'p2p'), ngpre_answer(FOUND + '.proper')):
+            plugin = checker(IOError('down'), recorded('srrdb_found'), answer)
+            self.assertEqual(plugin.validate(FOUND), {'score': 40, 'reasons': ['scene']})
+            self.assertEqual(plugin.urlopen.call_count, 3)
+
+    def test_all_down_scores_nothing_and_is_not_cached(self):
         plugin = checker(IOError('down'), '')
         self.assertEqual(plugin.validate(FOUND), {'score': 0, 'reasons': []})
         self.assertFalse(plugin.cache)
